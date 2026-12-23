@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/mod.schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/mod.schema.json
 
 # An example total conversion: a tiny game of its own in place of the base game. None of the base
 # game's records load under it (`replaces_base`), so everything the game needs is here: a galaxy

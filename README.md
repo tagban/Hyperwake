@@ -1,22 +1,25 @@
-# EV: Zenith
+# ClassicTwist: Hyperwake
 
-![EV: Zenith](docs/shots/36-title-card.jpg)
+![ClassicTwist: Hyperwake](docs/shots/114-title-card.jpg)
 
 A space trading and combat game: fly between star systems, haul cargo, take jobs, fight or run
 from raiders, land on worlds lit by their own stars, and buy a better ship when you can. It's
-unfinished, and the demos are out so people can play around a little.
+unfinished, and the demos are out so people can play around a little. Until 0.6.0 it was called
+*EV: Zenith*.
 
 **[Join the Discord server](https://discord.gg/2QEsyj9SAu)** to talk about the game, share
 plug-ins and hear what's coming.
 
 ## Download
 
-**[Releases](https://github.com/tagban/EV-Zenith/releases)**: the newest is at the top, for:
+**[Releases](https://github.com/tagban/Hyperwake/releases)**: the newest is at the top, for:
 
 - **macOS** 11 (Big Sur) or later, on Apple silicon or Intel: a disk image, signed and
   notarised by Apple.
 - **Windows** 10 or 11, 64-bit: a zip. Extract it before running it.
 - **Linux**, 64-bit x86, X11 or Wayland, with Vulkan drivers: a tarball.
+- **Android** 10 or later, 64-bit: a test build, played by touch, to install from the file
+  (it isn't on Google Play yet).
 
 Each release's notes say how to open it, and every download comes with a read-me listing the
 keys.
@@ -36,7 +39,9 @@ keys.
   boarding, and traders, patrols and raiders going about their business. Asteroids stop shots
   and lose missiles, stray fire hits whoever it meets, and a homing jammer turns missiles aside.
   Some hulls can climb above the plane, where raiders lurk.
-- **Play with a controller**, or the keyboard, and change any key or button.
+- **Play with the keyboard**, on the classic space-trading games' keys, **with a controller**,
+  or **by touch** on Android, with a practice ground for the touch controls. Change any key or
+  button.
 - **Escorts and fighters of your own**: hire pilots in the bar or take ships by boarding them,
   launch fighters from a bay, and give your wing its orders, or launch in one of your fighters
   yourself while your carrier fights on. Sell a ship you've captured,
@@ -72,6 +77,12 @@ keys.
 - **Two more galaxies past the Skerry**, each past thirty systems: the Floe, of ice, and the
   Tarn, of water, where you dock under the sea; great powers ruling many peoples, and peoples
   who don't trust strangers until you earn it.
+- **A fifth galaxy, the Milky Way**, where humans came from: Sol with every planet, Earth
+  broken in two and burning from the core, domes on the Moon and Mars, Halley's Comet on its
+  real path, and fifteen real stars with real planets, from Alpha Centauri to TRAPPIST-1. Worlds
+  go round their stars as you play.
+- **Fights you can follow**, and **radar upgrades** that show how each ship regards you and how
+  big it is, with a quiet warning when a ship has you targeted.
 - **Fissures**: cracks in space on no map, that take you at once to a system far away. Some
   are a threat: seal one with a beam made for its colour while a government's warships keep off
   what comes through.
@@ -83,6 +94,24 @@ keys.
 - **The builder** (F2): lay out galaxies, design systems by eye, make worlds, or start clean
   and generate a galaxy from a seed; design ships piece by piece or in Blender, make outfits
   and place their hardpoints, and save it all as a plug-in.
+
+![Earth, broken in two and burning from the core](docs/shots/116-earth-broken.jpg)
+
+![Halley's Comet near the Sun, its gas and dust tails streaming away](docs/shots/117-halleys-comet.jpg)
+
+![Mars under its domes](docs/shots/118-mars-domes.jpg)
+
+![The Vesper Spiral and the Milky Way, joined by the Bobbin](docs/shots/119-two-galaxies.jpg)
+
+![The main menu](docs/shots/115-main-menu.jpg)
+
+![Out in a fighter while the carrier's crew fights on](docs/shots/120-out-in-a-fighter.jpg)
+
+![Chased through hyperspace](docs/shots/121-chased-through-hyperspace.jpg)
+
+![Undertow's black hole](docs/shots/123-black-hole.jpg)
+
+![Practising the touch controls on a phone](docs/shots/125-touch-practice.jpg)
 
 ![Sealing the Crimson Rift: a red beam held on a burning crack in space at 92% sealed, while an Assembly squadron fights off Wreckers coming through](docs/shots/113-sealing-a-rift.jpg)
 
@@ -151,12 +180,15 @@ game, change it, or replace it altogether, and they always beat the built-in con
 
 Press F2 in the game to build systems and worlds and save them as a plug-in. Editors that read a
 schema for TOML (VS Code's Even Better TOML, Zed, Neovim, Helix) check plug-in files as you
-type: see *Checked as you type* in the guide. The guide is for 0.5.6: fissures (and sealing them:
-a weapon's `seals`), a galaxy's `sectors`, `picture` and `place`, a sky's `picture`, an outfit's
-`cloak`, guard and task jobs, outfits in a mission's effects, a shield's `when` and `refused`, a
-switch's `reveals`, a resident's `says` and `everyday`, and the bare `done` condition are new in
-it, so a plug-in using them needs 0.5.6 or later (the scenario's `rules.gunnery.reach` needs
-0.5.5; a hull's
+type: see *Checked as you type* in the guide. The guide is for 0.6.0: moving orbits (an orbit's
+`period`) and comets' tails, split worlds and domed habitats, a galaxy's `arms`, an outfit's
+`radar`, a faction's `forbids`, `emblem`, `wars`, `quarrels`, `claims` and `backdrop`, a cloak's
+`color`, meet jobs, a hail's `warns`, start screens, lessons, shop pictures and the scenario's
+`rules.gunnery.pass_speed` are new in it, so a plug-in using them needs 0.6.0 or later
+(fissures (and sealing them: a weapon's `seals`), a galaxy's `sectors`, `picture` and `place`, a
+sky's `picture`, an outfit's `cloak`, guard and task jobs, outfits in a mission's effects, a
+shield's `when` and `refused`, a switch's `reveals`, a resident's `says` and `everyday`, and the
+bare `done` condition need 0.5.6; the scenario's `rules.gunnery.reach` needs 0.5.5; a hull's
 hand-placed `pieces` and `hardpoints`, an outfit's own `look`, a mission's `contract`, the
 scenario's `rules.contracts` and keys named in texts (`{key:<act>}`) need 0.5.4; an outfit's `jammer` and the scenario's `rules.gunnery` need 0.5.3;
 models made in a 3D program (glTF), pictures wrapped round worlds,
@@ -179,7 +211,7 @@ Found a bug? **Press F1 in the game** (0.5.1 or later): what you write comes str
 with a picture of the screen and where you are, and the window shows everything that's sent.
 
 Something confusing, or something you liked?
-[Open an issue](https://github.com/tagban/EV-Zenith/issues), with your computer's model, its
+[Open an issue](https://github.com/tagban/Hyperwake/issues), with your computer's model, its
 graphics, and its system version (macOS, Windows, or your Linux distribution), or come and say
 so on the [Discord server](https://discord.gg/2QEsyj9SAu).
 

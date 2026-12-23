@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json
 
 # The ships that come and go. A system's `traffic` names these by weight.
 

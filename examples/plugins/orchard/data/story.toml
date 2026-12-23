@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json
 
 # The scenario: where a new game starts, and the rules it plays by. A total conversion names its
 # own; the game starts the first one by id (or the one given with `--scenario`).

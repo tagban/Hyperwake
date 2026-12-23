@@ -1,4 +1,4 @@
-# EV: Zenith dev log
+# ClassicTwist: Hyperwake dev log
 
 What went into the game, newest first: the same posts as the #devlog channel on the
 [Discord server](https://discord.gg/2QEsyj9SAu). A build's number counts every change made to the game so

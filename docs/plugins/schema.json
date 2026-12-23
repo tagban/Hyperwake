@@ -1,5 +1,5 @@
 {
-  "$id": "https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json",
+  "$id": "https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
   "definitions": {
@@ -562,6 +562,85 @@
         }
       ]
     },
+    "Backdrop": {
+      "additionalProperties": false,
+      "description": "What stands behind a government's own outfits and ships in the outfitter and the shipyard (`faction.backdrop`): a wash of its `color`, darkening to the edges, with a pattern over it in a second colour; or a picture of its own. An outfit is a government's when it's sold only at its ports (`sold_by`) or only to captains it trusts (`min_standing`, `min_rank`); a hull, when it's built for it (`built_for`).",
+      "properties": {
+        "accent": {
+          "description": "The pattern's colour, each channel 0 to 1. Absent: the government's `color`, lighter.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "pattern": {
+          "$ref": "#/definitions/Pattern",
+          "description": "The pattern over the wash: `plain`, `rings`, `stripes`, `chevrons`, `grid`, `hexes`, `rays`, `waves`, `facets`, `dots` or `bars`."
+        },
+        "picture": {
+          "$ref": "#/definitions/ShopPicture",
+          "description": "A picture drawn instead of the wash and the pattern (see `ShopPicture`)."
+        },
+        "strength": {
+          "default": 0.5,
+          "description": "How strongly the pattern shows, 0 to 1.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "BackdropPatch": {
+      "additionalProperties": false,
+      "description": "What stands behind a government's own outfits and ships in the outfitter and the shipyard (`faction.backdrop`): a wash of its `color`, darkening to the edges, with a pattern over it in a second colour; or a picture of its own. An outfit is a government's when it's sold only at its ports (`sold_by`) or only to captains it trusts (`min_standing`, `min_rank`); a hull, when it's built for it (`built_for`).",
+      "properties": {
+        "accent": {
+          "description": "The pattern's colour, each channel 0 to 1. Absent: the government's `color`, lighter.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "accent": {
+              "description": "The pattern's colour, each channel 0 to 1. Absent: the government's `color`, lighter.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "pattern": {
+          "$ref": "#/definitions/Pattern",
+          "description": "The pattern over the wash: `plain`, `rings`, `stripes`, `chevrons`, `grid`, `hexes`, `rays`, `waves`, `facets`, `dots` or `bars`."
+        },
+        "picture": {
+          "$ref": "#/definitions/ShopPicturePatch",
+          "description": "A picture drawn instead of the wash and the pattern (see `ShopPicture`)."
+        },
+        "strength": {
+          "default": 0.5,
+          "description": "How strongly the pattern shows, 0 to 1.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
     "Band": {
       "additionalProperties": false,
       "description": "The galaxy seen edge-on from inside it: a band of light across the sky, thick with stars and cut by dark lanes of dust. With `light`, it lights the system too, faintly and coldly, from the side where it's brightest: where the star is dying, it's all there is to see by.",
@@ -658,6 +737,82 @@
         "light": {
           "default": 0.0,
           "description": "How much it lights the system, on the scale of a star's `light`. 0: none.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "Boarding": {
+      "additionalProperties": false,
+      "description": "A ship that tries to board the player's (a hail's `boards`, when its offer is turned down).",
+      "properties": {
+        "boarded": {
+          "default": "",
+          "description": "What its captain says once their crew are aboard.",
+          "type": "string"
+        },
+        "coming": {
+          "default": "",
+          "description": "What its captain says as it comes in (`{pilot}`, `{ship}`).",
+          "type": "string"
+        },
+        "effects": {
+          "$ref": "#/definitions/Effects",
+          "description": "What their coming aboard changes."
+        },
+        "escaped": {
+          "default": "",
+          "description": "What its captain says when the player gets away.",
+          "type": "string"
+        },
+        "time": {
+          "default": 8.0,
+          "description": "Seconds it must be held alongside for its crew to come aboard (2 to 30).",
+          "format": "float",
+          "type": "number"
+        },
+        "tithe": {
+          "default": 0.0,
+          "description": "The share of the player's credits they take once aboard, 0 to 0.5.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "BoardingPatch": {
+      "additionalProperties": false,
+      "description": "A ship that tries to board the player's (a hail's `boards`, when its offer is turned down).",
+      "properties": {
+        "boarded": {
+          "default": "",
+          "description": "What its captain says once their crew are aboard.",
+          "type": "string"
+        },
+        "coming": {
+          "default": "",
+          "description": "What its captain says as it comes in (`{pilot}`, `{ship}`).",
+          "type": "string"
+        },
+        "effects": {
+          "$ref": "#/definitions/EffectsPatch",
+          "description": "What their coming aboard changes."
+        },
+        "escaped": {
+          "default": "",
+          "description": "What its captain says when the player gets away.",
+          "type": "string"
+        },
+        "time": {
+          "default": 8.0,
+          "description": "Seconds it must be held alongside for its crew to come aboard (2 to 30).",
+          "format": "float",
+          "type": "number"
+        },
+        "tithe": {
+          "default": 0.0,
+          "description": "The share of the player's credits they take once aboard, 0 to 0.5.",
           "format": "float",
           "type": "number"
         }
@@ -797,6 +952,10 @@
         "system": {
           "type": "string"
         },
+        "tail": {
+          "$ref": "#/definitions/Tail",
+          "description": "A comet's tails, streaming away from the star, long as it nears the star and gone far out. Give the body a moving `orbit`, a small `size` and a dark, rocky surface."
+        },
         "tech": {
           "default": 0,
           "format": "uint32",
@@ -810,6 +969,10 @@
         "welcome": {
           "$ref": "#/definitions/Welcome",
           "description": "How hard the port makes life for a captain until a faction knows them: a toll at landing, worse prices, services shut. Every hardship eases as standing rises, and is gone at `eases_at`."
+        },
+        "worship": {
+          "$ref": "#/definitions/Worship",
+          "description": "A place of worship in place of its bar (it needs the `bar` service): the tab and its heading take its name; the faithful are at prayer there (only crowds whose `governments` name the port's government), and those who offer work sit among them; there's no dice table, no rumours and no news."
         }
       },
       "required": [
@@ -1008,6 +1171,10 @@
         "system": {
           "type": "string"
         },
+        "tail": {
+          "$ref": "#/definitions/TailPatch",
+          "description": "A comet's tails, streaming away from the star, long as it nears the star and gone far out. Give the body a moving `orbit`, a small `size` and a dark, rocky surface."
+        },
         "tech": {
           "default": 0,
           "format": "uint32",
@@ -1021,6 +1188,10 @@
         "welcome": {
           "$ref": "#/definitions/WelcomePatch",
           "description": "How hard the port makes life for a captain until a faction knows them: a toll at landing, worse prices, services shut. Every hardship eases as standing rises, and is gone at `eases_at`."
+        },
+        "worship": {
+          "$ref": "#/definitions/WorshipPatch",
+          "description": "A place of worship in place of its bar (it needs the `bar` service): the tab and its heading take its name; the faithful are at prayer there (only crowds whose `governments` name the port's government), and those who offer work sit among them; there's no dice table, no rumours and no news."
         }
       },
       "type": "object"
@@ -1253,6 +1424,33 @@
       },
       "type": "object"
     },
+    "ChannelLine": {
+      "additionalProperties": false,
+      "description": "One line of a quarrel.",
+      "properties": {
+        "by": {
+          "$ref": "#/definitions/ChannelSpeaker",
+          "description": "Who says it: \"us\" (a ship of the faction quarrelling), \"them\" (one of the faction it quarrels with) or \"anyone\" (another ship about, of neither)."
+        },
+        "says": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "by",
+        "says"
+      ],
+      "type": "object"
+    },
+    "ChannelSpeaker": {
+      "description": "Who says a line of a quarrel.",
+      "enum": [
+        "us",
+        "them",
+        "anyone"
+      ],
+      "type": "string"
+    },
     "Chase": {
       "additionalProperties": false,
       "description": "A chase through hyperspace: now and then, as the player jumps, ships out to get them follow the ship into the jump. The jump becomes a fight among the streaking stars, seen from behind the ship: the player slides side to side and drops forward and back to keep out of the chasers' line of fire (they can only shoot ahead), and fires back. It's meant to be won: the chasers shoot badly (`aim`), and a ship that only dodges comes through. It ends with the drop out of hyperspace at the jump's end, after `time`, or sooner if every chaser is downed (each counts as a kill). A ship knocked out in the jump drops out disabled, and the chasers rob it (`rob`) and leave it be.\n\nEach jump that a chase's `when` allows, it happens by `chance` (the first, in id order, whose chance comes up). Only plain jumps along a lane are chased: a drive's isn't. Scripted runs never roll for one.",
@@ -1466,10 +1664,155 @@
       },
       "type": "object"
     },
+    "Claims": {
+      "additionalProperties": false,
+      "description": "Claiming ports for a faction (a faction's `claims`).",
+      "properties": {
+        "demand": {
+          "description": "What the player demands (`{port}`: its name, `{faction}`: this faction's).",
+          "type": "string"
+        },
+        "effects": {
+          "$ref": "#/definitions/Effects",
+          "description": "What each claim does."
+        },
+        "joins": {
+          "description": "What's said as it joins.",
+          "type": "string"
+        },
+        "only": {
+          "default": [],
+          "description": "Only ports of these governments (empty: any not its own).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "refuse": {
+          "description": "What the port answers, refusing.",
+          "type": "string"
+        },
+        "share": {
+          "default": 0.6000000238418579,
+          "description": "How much of such a system's traffic they make, 0 to 0.9; the old government's ships fly there that much less.",
+          "format": "float",
+          "type": "number"
+        },
+        "threat": {
+          "description": "What the player threatens, demanding again; its defenders lift off.",
+          "type": "string"
+        },
+        "traffic": {
+          "additionalProperties": {
+            "format": "float",
+            "type": "number"
+          },
+          "default": {},
+          "description": "The populations its ships are drawn from in a system where it has claimed a port (ids, with weights against each other).",
+          "type": "object"
+        },
+        "when": {
+          "$ref": "#/definitions/Condition",
+          "description": "While this holds (a condition: a storyline reached, a rank)."
+        }
+      },
+      "required": [
+        "demand",
+        "joins",
+        "refuse",
+        "threat",
+        "when"
+      ],
+      "type": "object"
+    },
+    "ClaimsPatch": {
+      "additionalProperties": false,
+      "description": "Claiming ports for a faction (a faction's `claims`).",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "only": {
+              "default": [],
+              "description": "Only ports of these governments (empty: any not its own).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "demand": {
+          "description": "What the player demands (`{port}`: its name, `{faction}`: this faction's).",
+          "type": "string"
+        },
+        "effects": {
+          "$ref": "#/definitions/EffectsPatch",
+          "description": "What each claim does."
+        },
+        "joins": {
+          "description": "What's said as it joins.",
+          "type": "string"
+        },
+        "only": {
+          "default": [],
+          "description": "Only ports of these governments (empty: any not its own).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "refuse": {
+          "description": "What the port answers, refusing.",
+          "type": "string"
+        },
+        "share": {
+          "default": 0.6000000238418579,
+          "description": "How much of such a system's traffic they make, 0 to 0.9; the old government's ships fly there that much less.",
+          "format": "float",
+          "type": "number"
+        },
+        "threat": {
+          "description": "What the player threatens, demanding again; its defenders lift off.",
+          "type": "string"
+        },
+        "traffic": {
+          "additionalProperties": {
+            "format": "float",
+            "type": "number"
+          },
+          "default": {},
+          "description": "The populations its ships are drawn from in a system where it has claimed a port (ids, with weights against each other).",
+          "type": "object"
+        },
+        "when": {
+          "$ref": "#/definitions/Condition",
+          "description": "While this holds (a condition: a storyline reached, a rank)."
+        }
+      },
+      "type": "object"
+    },
     "Cloak": {
       "additionalProperties": false,
       "description": "A cloaking device (an outfit's `cloak`): while it's on, other ships can't see the ship unless they come within `reveal` of it. It drains energy, the shields don't recharge, and firing, being hit or running out of energy drops it.",
       "properties": {
+        "color": {
+          "default": [
+            0.550000011920929,
+            0.75,
+            1.0
+          ],
+          "description": "The colour the pilot's whole view takes while it's on, as seen through its field (each channel 0 to 1). Each maker's has its own.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
         "drain": {
           "default": 3.0,
           "description": "Energy it uses a second while it's on. While it's on, neither the energy nor the shields recharge, so a ship's energy over this is how long it can stay hidden.",
@@ -1501,6 +1844,43 @@
       "additionalProperties": false,
       "description": "A cloaking device (an outfit's `cloak`): while it's on, other ships can't see the ship unless they come within `reveal` of it. It drains energy, the shields don't recharge, and firing, being hit or running out of energy drops it.",
       "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "color": {
+              "default": [
+                0.550000011920929,
+                0.75,
+                1.0
+              ],
+              "description": "The colour the pilot's whole view takes while it's on, as seen through its field (each channel 0 to 1). Each maker's has its own.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "color": {
+          "default": [
+            0.550000011920929,
+            0.75,
+            1.0
+          ],
+          "description": "The colour the pilot's whole view takes while it's on, as seen through its field (each channel 0 to 1). Each maker's has its own.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
         "drain": {
           "default": 3.0,
           "description": "Energy it uses a second while it's on. While it's on, neither the energy nor the shields recharge, so a ship's energy over this is how long it can stay hidden.",
@@ -1722,7 +2102,7 @@
       "type": "object"
     },
     "Condition": {
-      "description": "A condition, such as `standing.harbor_league >= 10 and not flag.met_oddby`: names (credits, day, jobs, cargo_free, berths_free, standing.<id>, flag.<id>, done.<id>, species.<id>, code.<id>, wear, job.<id>, job_here.<id>, kills, kills.<government>, port.<id>, dominated.<id>, story.<id>, arcs.<id>, arrested, arrested.<port>, impounded, impounded.<port>, rank.<id>, joined, joined.<faction>, record, record.<faction>, outlaw, plunder, plunder.<faction>, notoriety, notoriety.<faction>, crews, crews.<faction>) and numbers compared with < <= > >= == !=, joined with and, or, not and brackets; true, false; a name on its own holds when it isn't 0.",
+      "description": "A condition, such as `standing.harbor_league >= 10 and not flag.met_oddby`: names (credits, day, jobs, cargo_free, berths_free, standing.<id>, flag.<id>, done.<id>, species.<id>, code.<id>, wear, job.<id>, job_here.<id>, kills, kills.<government>, port.<id>, dominated.<id>, story.<id>, arcs.<id>, arrested, arrested.<port>, impounded, impounded.<port>, rank.<id>, joined, joined.<faction>, record, record.<faction>, outlaw, plunder, plunder.<faction>, notoriety, notoriety.<faction>, crews, crews.<faction>, claimed) and numbers compared with < <= > >= == !=, joined with and, or, not and brackets; true, false; a name on its own holds when it isn't 0.",
       "type": "string"
     },
     "Contracts": {
@@ -2526,6 +2906,14 @@
           },
           "type": "array"
         },
+        "governments": {
+          "default": [],
+          "description": "Only at these governments' ports (government ids), and there at a place of worship (a body's `worship`) too. Empty: in any bar, but never at a place of worship.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "hire": {
           "$ref": "#/definitions/Hire",
           "description": "Some of them fly for hire (its `chance` says how many), with ships drawn from its `ships`."
@@ -2611,6 +2999,14 @@
               },
               "type": "array"
             },
+            "governments": {
+              "default": [],
+              "description": "Only at these governments' ports (government ids), and there at a place of worship (a body's `worship`) too. Empty: in any bar, but never at a place of worship.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "last": {
               "default": [],
               "items": {
@@ -2650,6 +3046,14 @@
         "galaxies": {
           "default": [],
           "description": "The galaxies whose bars they drink in (galaxy ids). Empty: every galaxy's. A people far from home stays where it lives.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "governments": {
+          "default": [],
+          "description": "Only at these governments' ports (government ids), and there at a place of worship (a body's `worship`) too. Empty: in any bar, but never at a place of worship.",
           "items": {
             "type": "string"
           },
@@ -3180,9 +3584,23 @@
           "format": "int64",
           "type": "integer"
         },
+        "emblem": {
+          "description": "The player's ship bears this faction's `emblem` from now on (a faction id).",
+          "type": "string"
+        },
         "hail": {
           "description": "A hail to send the player (a `hail` id): it comes in once they're next flying.",
           "type": "string"
+        },
+        "ink": {
+          "description": "Splashes ink across the player's ship's bow, of this colour (linear RGB), as a hull's `look.ink` is: it stays through repaints, and through changing ships.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
         },
         "jam": {
           "$ref": "#/definitions/Jam",
@@ -3245,6 +3663,11 @@
           "description": "Pays off the impound on every ship of the player's held at a port: they can fly it out again for nothing.",
           "type": "boolean"
         },
+        "remove_emblem": {
+          "default": false,
+          "description": "The player's ship's emblem is painted over.",
+          "type": "boolean"
+        },
         "revoke": {
           "default": [],
           "items": {
@@ -3293,6 +3716,11 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "wash_ink": {
+          "default": false,
+          "description": "Washes the ink off the player's ship.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -3326,6 +3754,16 @@
               "items": {
                 "type": "string"
               },
+              "type": "array"
+            },
+            "ink": {
+              "description": "Splashes ink across the player's ship's bow, of this colour (linear RGB), as a hull's `look.ink` is: it stays through repaints, and through changing ships.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
               "type": "array"
             },
             "missions": {
@@ -3401,9 +3839,23 @@
           "format": "int64",
           "type": "integer"
         },
+        "emblem": {
+          "description": "The player's ship bears this faction's `emblem` from now on (a faction id).",
+          "type": "string"
+        },
         "hail": {
           "description": "A hail to send the player (a `hail` id): it comes in once they're next flying.",
           "type": "string"
+        },
+        "ink": {
+          "description": "Splashes ink across the player's ship's bow, of this colour (linear RGB), as a hull's `look.ink` is: it stays through repaints, and through changing ships.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
         },
         "jam": {
           "$ref": "#/definitions/JamPatch",
@@ -3466,6 +3918,11 @@
           "description": "Pays off the impound on every ship of the player's held at a port: they can fly it out again for nothing.",
           "type": "boolean"
         },
+        "remove_emblem": {
+          "default": false,
+          "description": "The player's ship's emblem is painted over.",
+          "type": "boolean"
+        },
         "revoke": {
           "default": [],
           "items": {
@@ -3514,9 +3971,204 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "wash_ink": {
+          "default": false,
+          "description": "Washes the ink off the player's ship.",
+          "type": "boolean"
         }
       },
       "type": "object"
+    },
+    "Emblem": {
+      "additionalProperties": false,
+      "description": "A mark a faction's own bear on their ships (a faction's `emblem`).",
+      "properties": {
+        "color": {
+          "description": "Its colour, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "feared_by": {
+          "default": [],
+          "description": "So do every ship of these factions.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "What it's called (\"the Coiled Sign\").",
+          "type": "string"
+        },
+        "reach": {
+          "default": 1400.0,
+          "description": "How near they'll let it come, in the plane's units.",
+          "format": "float",
+          "type": "number"
+        },
+        "shape": {
+          "$ref": "#/definitions/EmblemShape",
+          "description": "What it's drawn as."
+        },
+        "shunned_by": {
+          "description": "Ships of these roles (not the faction's own) keep clear of a ship bearing it and leave the system (\"trader\", \"patrol\", \"pirate\").",
+          "items": {
+            "$ref": "#/definitions/Role"
+          },
+          "type": "array"
+        },
+        "shunned_says": {
+          "default": [],
+          "description": "What a captain who shuns it says, hailed (one picked each time).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "size": {
+          "default": 0.699999988079071,
+          "description": "How big, as a share of the hull's width (0.2 to 1.5).",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "color",
+        "name"
+      ],
+      "type": "object"
+    },
+    "EmblemPatch": {
+      "additionalProperties": false,
+      "description": "A mark a faction's own bear on their ships (a faction's `emblem`).",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "color": {
+              "description": "Its colour, linear RGB.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "feared_by": {
+              "default": [],
+              "description": "So do every ship of these factions.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "shunned_by": {
+              "description": "Ships of these roles (not the faction's own) keep clear of a ship bearing it and leave the system (\"trader\", \"patrol\", \"pirate\").",
+              "items": {
+                "$ref": "#/definitions/Role"
+              },
+              "type": "array"
+            },
+            "shunned_says": {
+              "default": [],
+              "description": "What a captain who shuns it says, hailed (one picked each time).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "color": {
+          "description": "Its colour, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "feared_by": {
+          "default": [],
+          "description": "So do every ship of these factions.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "What it's called (\"the Coiled Sign\").",
+          "type": "string"
+        },
+        "reach": {
+          "default": 1400.0,
+          "description": "How near they'll let it come, in the plane's units.",
+          "format": "float",
+          "type": "number"
+        },
+        "shape": {
+          "$ref": "#/definitions/EmblemShape",
+          "description": "What it's drawn as."
+        },
+        "shunned_by": {
+          "description": "Ships of these roles (not the faction's own) keep clear of a ship bearing it and leave the system (\"trader\", \"patrol\", \"pirate\").",
+          "items": {
+            "$ref": "#/definitions/Role"
+          },
+          "type": "array"
+        },
+        "shunned_says": {
+          "default": [],
+          "description": "What a captain who shuns it says, hailed (one picked each time).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "size": {
+          "default": 0.699999988079071,
+          "description": "How big, as a share of the hull's width (0.2 to 1.5).",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "EmblemShape": {
+      "description": "What an emblem is drawn as.",
+      "oneOf": [
+        {
+          "description": "A squid, its arms curling back.",
+          "enum": [
+            "squid"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A ring.",
+          "enum": [
+            "ring"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A star of six points.",
+          "enum": [
+            "star"
+          ],
+          "type": "string"
+        }
+      ]
     },
     "EscortShip": {
       "additionalProperties": false,
@@ -3896,6 +4548,14 @@
           },
           "type": "array"
         },
+        "backdrop": {
+          "$ref": "#/definitions/Backdrop",
+          "description": "What stands behind the pictures of its own outfits and ships in the outfitter and the shipyard (see `Backdrop`): its colours and pattern. Absent: a plain wash of its `color`."
+        },
+        "claims": {
+          "$ref": "#/definitions/Claims",
+          "description": "Ports the player may claim for it, once `when` holds: a demand ({key:demand}) on a port that can be dominated asks it to join this faction in place of paying tribute. It refuses; demand again to threaten it, and it launches its defenders as for tribute; beat them and demand once more, and it joins: from then on this faction runs its port, and its ships fly in the system in place of the old government's."
+        },
         "color": {
           "items": {
             "format": "float",
@@ -3922,6 +4582,10 @@
           "default": "",
           "type": "string"
         },
+        "emblem": {
+          "$ref": "#/definitions/Emblem",
+          "description": "A mark its own may bear on their ships, given by `effects.emblem`: painted across the hull's back, and shunned by some."
+        },
         "enemies": {
           "default": [],
           "description": "Factions whose ships it attacks on sight. Two governments where either names the other are at war: their warships (`patrol` ships) seek each other out across a whole system, and knocking out one side's ship pleases the other.",
@@ -3929,6 +4593,10 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "forbids": {
+          "$ref": "#/definitions/Forbids",
+          "description": "Outfits it outlaws in its space (cloaking devices, or any by id): its warships find them aboard, switched on or off, and its ports won't let a ship carrying one land, unless the pilot stands high with it."
         },
         "law": {
           "$ref": "#/definitions/Law",
@@ -3942,10 +4610,25 @@
           "description": "Raiders, living outside the law. An outlaw faction keeps no criminal record, and downing or robbing its ships is no crime. A pilot sworn to one (`join`) is an outlaw (the condition `outlaw`), wanted and turned away by the governments at war with it (see `law`).",
           "type": "boolean"
         },
+        "quarrels": {
+          "description": "Quarrels it has with another faction over an open channel, heard by everyone in the system: now and then, while ships of both are about, one of the `exchanges` is said line by line, and the ships round them may chime in.",
+          "items": {
+            "$ref": "#/definitions/Quarrel"
+          },
+          "type": "array"
+        },
         "ranks": {
           "description": "Its ranks, lowest first: a career with it. The player holds a rank while its `standing` and `when` hold, and every rank below it; reaching one for the first time does its `effects`. Conditions read the ranks held as `rank.<faction>`; a hull or an outfit can want one (`min_rank`).",
           "items": {
             "$ref": "#/definitions/Rank"
+          },
+          "type": "array"
+        },
+        "says": {
+          "default": [],
+          "description": "What its ships' captains say when the player hails them (one picked each time), in place of the everyday lines; a named ship's own `says` come first. `{pilot}`, `{ship}` (the player's), `{system}`.",
+          "items": {
+            "type": "string"
           },
           "type": "array"
         },
@@ -3954,6 +4637,13 @@
           "description": "The player's standing with it at the start, -100 to 100.",
           "format": "float",
           "type": "number"
+        },
+        "wars": {
+          "description": "Wars that break out once something comes to pass: at war with each `with` while its `when` holds, just as with an `enemies` entry.",
+          "items": {
+            "$ref": "#/definitions/War"
+          },
+          "type": "array"
         },
         "wary": {
           "$ref": "#/definitions/Wary",
@@ -4006,15 +4696,45 @@
               },
               "type": "array"
             },
+            "quarrels": {
+              "description": "Quarrels it has with another faction over an open channel, heard by everyone in the system: now and then, while ships of both are about, one of the `exchanges` is said line by line, and the ships round them may chime in.",
+              "items": {
+                "$ref": "#/definitions/Quarrel"
+              },
+              "type": "array"
+            },
             "ranks": {
               "description": "Its ranks, lowest first: a career with it. The player holds a rank while its `standing` and `when` hold, and every rank below it; reaching one for the first time does its `effects`. Conditions read the ranks held as `rank.<faction>`; a hull or an outfit can want one (`min_rank`).",
               "items": {
                 "$ref": "#/definitions/Rank"
               },
               "type": "array"
+            },
+            "says": {
+              "default": [],
+              "description": "What its ships' captains say when the player hails them (one picked each time), in place of the everyday lines; a named ship's own `says` come first. `{pilot}`, `{ship}` (the player's), `{system}`.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "wars": {
+              "description": "Wars that break out once something comes to pass: at war with each `with` while its `when` holds, just as with an `enemies` entry.",
+              "items": {
+                "$ref": "#/definitions/War"
+              },
+              "type": "array"
             }
           },
           "type": "object"
+        },
+        "backdrop": {
+          "$ref": "#/definitions/BackdropPatch",
+          "description": "What stands behind the pictures of its own outfits and ships in the outfitter and the shipyard (see `Backdrop`): its colours and pattern. Absent: a plain wash of its `color`."
+        },
+        "claims": {
+          "$ref": "#/definitions/ClaimsPatch",
+          "description": "Ports the player may claim for it, once `when` holds: a demand ({key:demand}) on a port that can be dominated asks it to join this faction in place of paying tribute. It refuses; demand again to threaten it, and it launches its defenders as for tribute; beat them and demand once more, and it joins: from then on this faction runs its port, and its ships fly in the system in place of the old government's."
         },
         "color": {
           "items": {
@@ -4042,6 +4762,10 @@
           "default": "",
           "type": "string"
         },
+        "emblem": {
+          "$ref": "#/definitions/EmblemPatch",
+          "description": "A mark its own may bear on their ships, given by `effects.emblem`: painted across the hull's back, and shunned by some."
+        },
         "enemies": {
           "default": [],
           "description": "Factions whose ships it attacks on sight. Two governments where either names the other are at war: their warships (`patrol` ships) seek each other out across a whole system, and knocking out one side's ship pleases the other.",
@@ -4049,6 +4773,10 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "forbids": {
+          "$ref": "#/definitions/ForbidsPatch",
+          "description": "Outfits it outlaws in its space (cloaking devices, or any by id): its warships find them aboard, switched on or off, and its ports won't let a ship carrying one land, unless the pilot stands high with it."
         },
         "law": {
           "$ref": "#/definitions/LawPatch",
@@ -4062,10 +4790,25 @@
           "description": "Raiders, living outside the law. An outlaw faction keeps no criminal record, and downing or robbing its ships is no crime. A pilot sworn to one (`join`) is an outlaw (the condition `outlaw`), wanted and turned away by the governments at war with it (see `law`).",
           "type": "boolean"
         },
+        "quarrels": {
+          "description": "Quarrels it has with another faction over an open channel, heard by everyone in the system: now and then, while ships of both are about, one of the `exchanges` is said line by line, and the ships round them may chime in.",
+          "items": {
+            "$ref": "#/definitions/Quarrel"
+          },
+          "type": "array"
+        },
         "ranks": {
           "description": "Its ranks, lowest first: a career with it. The player holds a rank while its `standing` and `when` hold, and every rank below it; reaching one for the first time does its `effects`. Conditions read the ranks held as `rank.<faction>`; a hull or an outfit can want one (`min_rank`).",
           "items": {
             "$ref": "#/definitions/Rank"
+          },
+          "type": "array"
+        },
+        "says": {
+          "default": [],
+          "description": "What its ships' captains say when the player hails them (one picked each time), in place of the everyday lines; a named ship's own `says` come first. `{pilot}`, `{ship}` (the player's), `{system}`.",
+          "items": {
+            "type": "string"
           },
           "type": "array"
         },
@@ -4074,6 +4817,13 @@
           "description": "The player's standing with it at the start, -100 to 100.",
           "format": "float",
           "type": "number"
+        },
+        "wars": {
+          "description": "Wars that break out once something comes to pass: at war with each `with` while its `when` holds, just as with an `enemies` entry.",
+          "items": {
+            "$ref": "#/definitions/War"
+          },
+          "type": "array"
         },
         "wary": {
           "$ref": "#/definitions/WaryPatch",
@@ -4959,10 +5709,138 @@
         }
       ]
     },
+    "Forbids": {
+      "additionalProperties": false,
+      "description": "Outfits a government outlaws (`faction.forbids`). In its systems its warships scan every ship that comes within `scan`: one carrying what it forbids is told to leave, and after `grace` seconds they fire on it; each find goes on the pilot's record. Its ports won't let it land. A cloak doesn't hide a ship from a government that forbids cloaks once its warships are within `scan`.",
+      "properties": {
+        "cloaks": {
+          "default": false,
+          "description": "Every cloaking device (an outfit with a `cloak`).",
+          "type": "boolean"
+        },
+        "found": {
+          "default": "",
+          "description": "What its warships say when they find it ({outfit}: the outfit's name). Absent: plain words.",
+          "type": "string"
+        },
+        "grace": {
+          "default": 30.0,
+          "description": "Seconds they give the pilot to leave the system before they open fire (0 to 120).",
+          "format": "float",
+          "type": "number"
+        },
+        "outfits": {
+          "default": [],
+          "description": "Other outfits, by id.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "record": {
+          "default": 3.0,
+          "description": "What each find puts on the pilot's record with it.",
+          "format": "float",
+          "type": "number"
+        },
+        "refused": {
+          "default": "",
+          "description": "What its ports say as they turn the ship away ({outfit}, {port}). Absent: plain words.",
+          "type": "string"
+        },
+        "scan": {
+          "default": 900.0,
+          "description": "How close its warships must come to find it, in world units (100 to 5000).",
+          "format": "float",
+          "type": "number"
+        },
+        "trusted": {
+          "description": "At this standing with it or above, it looks the other way. Absent: never.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "ForbidsPatch": {
+      "additionalProperties": false,
+      "description": "Outfits a government outlaws (`faction.forbids`). In its systems its warships scan every ship that comes within `scan`: one carrying what it forbids is told to leave, and after `grace` seconds they fire on it; each find goes on the pilot's record. Its ports won't let it land. A cloak doesn't hide a ship from a government that forbids cloaks once its warships are within `scan`.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "outfits": {
+              "default": [],
+              "description": "Other outfits, by id.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "cloaks": {
+          "default": false,
+          "description": "Every cloaking device (an outfit with a `cloak`).",
+          "type": "boolean"
+        },
+        "found": {
+          "default": "",
+          "description": "What its warships say when they find it ({outfit}: the outfit's name). Absent: plain words.",
+          "type": "string"
+        },
+        "grace": {
+          "default": 30.0,
+          "description": "Seconds they give the pilot to leave the system before they open fire (0 to 120).",
+          "format": "float",
+          "type": "number"
+        },
+        "outfits": {
+          "default": [],
+          "description": "Other outfits, by id.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "record": {
+          "default": 3.0,
+          "description": "What each find puts on the pilot's record with it.",
+          "format": "float",
+          "type": "number"
+        },
+        "refused": {
+          "default": "",
+          "description": "What its ports say as they turn the ship away ({outfit}, {port}). Absent: plain words.",
+          "type": "string"
+        },
+        "scan": {
+          "default": 900.0,
+          "description": "How close its warships must come to find it, in world units (100 to 5000).",
+          "format": "float",
+          "type": "number"
+        },
+        "trusted": {
+          "description": "At this standing with it or above, it looks the other way. Absent: never.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
     "Galaxy": {
       "additionalProperties": false,
       "description": "A galaxy: a star map of its own. Every system is in one (its `galaxy`, or the home galaxy); hyperspace lanes run only between systems of the same galaxy, and wormholes link galaxies. The map shows the galaxy you're in, and the others you know of.",
       "properties": {
+        "arms": {
+          "default": 2,
+          "description": "A spiral's arms, 2 to 6: past two, every other one is fainter, as the Milky Way's minor arms are beside its two great ones.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
         "color": {
           "default": [
             0.550000011920929,
@@ -5072,6 +5950,13 @@
           },
           "type": "object"
         },
+        "arms": {
+          "default": 2,
+          "description": "A spiral's arms, 2 to 6: past two, every other one is fainter, as the Milky Way's minor arms are beside its two great ones.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
         "color": {
           "default": [
             0.550000011920929,
@@ -5157,6 +6042,16 @@
           "description": "How big it's drawn against the others, from 0.25 to 3: 1 is the usual size.",
           "format": "float",
           "type": "number"
+        },
+        "tilt": {
+          "description": "How squarely it faces you, 0.2 (nearly edge on) to 1 (face on). Absent: leaned at random.",
+          "format": "float",
+          "type": "number"
+        },
+        "turn": {
+          "description": "How far it's turned, degrees. Absent: turned at random.",
+          "format": "float",
+          "type": "number"
         }
       },
       "required": [
@@ -5198,6 +6093,16 @@
         "size": {
           "default": 1.0,
           "description": "How big it's drawn against the others, from 0.25 to 3: 1 is the usual size.",
+          "format": "float",
+          "type": "number"
+        },
+        "tilt": {
+          "description": "How squarely it faces you, 0.2 (nearly edge on) to 1 (face on). Absent: leaned at random.",
+          "format": "float",
+          "type": "number"
+        },
+        "turn": {
+          "description": "How far it's turned, degrees. Absent: turned at random.",
           "format": "float",
           "type": "number"
         }
@@ -5582,6 +6487,12 @@
           "format": "float",
           "type": "number"
         },
+        "pass_speed": {
+          "default": 220.0,
+          "description": "How fast, at most, a ship with fixed guns sweeps past the ship it's fighting, in units a second. Closing in, it turns and burns against its speed in time to make its pass no faster than this, and it breaks away no faster than half again this; from far off it still comes in flat out. 0: no limit (flat out all the way, as before).",
+          "format": "float",
+          "type": "number"
+        },
         "reach": {
           "default": 20.0,
           "description": "However small a ship is, the player's bolts and beams hit it within this many units of its centre, targeted or not (20: as easy to hit as a hull 35 long, about 40 pixels across at the widest view on a 1080p screen). 0: only `margin`.",
@@ -5640,6 +6551,12 @@
           "format": "float",
           "type": "number"
         },
+        "pass_speed": {
+          "default": 220.0,
+          "description": "How fast, at most, a ship with fixed guns sweeps past the ship it's fighting, in units a second. Closing in, it turns and burns against its speed in time to make its pass no faster than this, and it breaks away no faster than half again this; from far off it still comes in flat out. 0: no limit (flat out all the way, as before).",
+          "format": "float",
+          "type": "number"
+        },
         "reach": {
           "default": 20.0,
           "description": "However small a ship is, the player's bolts and beams hit it within this many units of its centre, targeted or not (20: as easy to hit as a hull 35 long, about 40 pixels across at the widest view on a 1080p screen). 0: only `margin`.",
@@ -5648,6 +6565,25 @@
         }
       },
       "type": "object"
+    },
+    "HabitatStyle": {
+      "description": "What a world's habitats are.",
+      "oneOf": [
+        {
+          "description": "Great white spheres sitting on the ground, banded with lit windows.",
+          "enum": [
+            "spheres"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Glass domes over green gardens, half sunk in the ground, lit from inside.",
+          "enum": [
+            "domes"
+          ],
+          "type": "string"
+        }
+      ]
     },
     "Habitats": {
       "additionalProperties": false,
@@ -5693,6 +6629,10 @@
           "description": "How far they spread, in degrees, from where a landing touches down, 5 to 180: 180 covers the whole world.",
           "format": "float",
           "type": "number"
+        },
+        "style": {
+          "$ref": "#/definitions/HabitatStyle",
+          "description": "What they are: great white spheres, or glass domes over gardens, half sunk in the ground."
         }
       },
       "type": "object"
@@ -5741,6 +6681,10 @@
           "description": "How far they spread, in degrees, from where a landing touches down, 5 to 180: 180 covers the whole world.",
           "format": "float",
           "type": "number"
+        },
+        "style": {
+          "$ref": "#/definitions/HabitatStyle",
+          "description": "What they are: great white spheres, or glass domes over gardens, half sunk in the ground."
         }
       },
       "type": "object"
@@ -5771,6 +6715,10 @@
           },
           "type": "array"
         },
+        "boards": {
+          "$ref": "#/definitions/Boarding",
+          "description": "Turned down, their ship tries to board the player's: it comes in to dock and, held alongside long enough, its crew come aboard. Flying off, firing on it, landing or jumping gets the player away."
+        },
         "captain": {
           "description": "Who hails (blanks allowed: `\"{old_captain}\"`). Absent: someone made up from `crowd`.",
           "type": "string"
@@ -5788,6 +6736,10 @@
         "declined": {
           "description": "What the captain says when the player turns the offer down.",
           "type": "string"
+        },
+        "declined_does": {
+          "$ref": "#/definitions/Upset",
+          "description": "Turned down, their ship does this: `\"attack\"` (it turns on the player, and its pack with it) or `\"flee\"` (it jumps out). Absent: it goes on its way."
         },
         "delay": {
           "default": 6.0,
@@ -5880,6 +6832,10 @@
         },
         "title": {
           "description": "How they're named before their name on the comm (a rank, a title). Absent: \"Captain\"; empty: just their name.",
+          "type": "string"
+        },
+        "warns": {
+          "description": "What the captain says the first time the player's guns hit their ship (it's easily done: a ship that comes alongside is the player's target). They hold their fire, and fight back only if they're hit again a few seconds after the warning. Same blanks as `text`. Absent: their ship fights back at once, as any other would.",
           "type": "string"
         },
         "when": {
@@ -5988,6 +6944,10 @@
           },
           "type": "array"
         },
+        "boards": {
+          "$ref": "#/definitions/BoardingPatch",
+          "description": "Turned down, their ship tries to board the player's: it comes in to dock and, held alongside long enough, its crew come aboard. Flying off, firing on it, landing or jumping gets the player away."
+        },
         "captain": {
           "description": "Who hails (blanks allowed: `\"{old_captain}\"`). Absent: someone made up from `crowd`.",
           "type": "string"
@@ -6005,6 +6965,10 @@
         "declined": {
           "description": "What the captain says when the player turns the offer down.",
           "type": "string"
+        },
+        "declined_does": {
+          "$ref": "#/definitions/Upset",
+          "description": "Turned down, their ship does this: `\"attack\"` (it turns on the player, and its pack with it) or `\"flee\"` (it jumps out). Absent: it goes on its way."
         },
         "delay": {
           "default": 6.0,
@@ -6097,6 +7061,10 @@
         },
         "title": {
           "description": "How they're named before their name on the comm (a rank, a title). Absent: \"Captain\"; empty: just their name.",
+          "type": "string"
+        },
+        "warns": {
+          "description": "What the captain says the first time the player's guns hit their ship (it's easily done: a ship that comes alongside is the player's target). They hold their fire, and fight back only if they're hit again a few seconds after the warning. Same blanks as `text`. Absent: their ship fights back at once, as any other would.",
           "type": "string"
         },
         "when": {
@@ -6286,6 +7254,84 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Ink": {
+      "additionalProperties": false,
+      "description": "A splotch of ink on a hull's bow (`look.ink`).",
+      "properties": {
+        "at": {
+          "default": 0.2199999988079071,
+          "description": "Where along the hull it's splashed: 0 at the nose, 1 at the tail.",
+          "format": "float",
+          "type": "number"
+        },
+        "color": {
+          "description": "Its colour, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "size": {
+          "default": 0.6000000238418579,
+          "description": "How big it is, as a share of the hull's width (0.1 to 1.5).",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "color"
+      ],
+      "type": "object"
+    },
+    "InkPatch": {
+      "additionalProperties": false,
+      "description": "A splotch of ink on a hull's bow (`look.ink`).",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "color": {
+              "description": "Its colour, linear RGB.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "at": {
+          "default": 0.2199999988079071,
+          "description": "Where along the hull it's splashed: 0 at the nose, 1 at the tail.",
+          "format": "float",
+          "type": "number"
+        },
+        "color": {
+          "description": "Its colour, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "size": {
+          "default": 0.6000000238418579,
+          "description": "How big it is, as a share of the hull's width (0.1 to 1.5).",
+          "format": "float",
+          "type": "number"
         }
       },
       "type": "object"
@@ -7234,6 +8280,313 @@
       },
       "type": "object"
     },
+    "Lesson": {
+      "additionalProperties": false,
+      "description": "A lesson in the controls: a practice ground of its own where nothing is at stake, and steps shown one at a time over the game, each with a pointer to what it's about, ticked off as the player does it. The main menu offers a lesson to players who play the way it `teaches`. A lesson is never saved: it ends as the last step is done (or when the player leaves it), and the player begins their own story, practises again or goes back to the menu.",
+      "properties": {
+        "about": {
+          "default": "",
+          "description": "A line under the button: what it is and how long it takes.",
+          "type": "string"
+        },
+        "done": {
+          "default": "",
+          "description": "What's said once every step is done.",
+          "type": "string"
+        },
+        "name": {
+          "description": "What the main menu's button says (\"Practice the touch controls\").",
+          "type": "string"
+        },
+        "scenario": {
+          "description": "The scenario whose rules and view it's played under (absent: the game's first).",
+          "type": "string"
+        },
+        "ships": {
+          "description": "Ships put there for practice.",
+          "items": {
+            "$ref": "#/definitions/LessonShip"
+          },
+          "type": "array"
+        },
+        "start": {
+          "$ref": "#/definitions/Start",
+          "description": "Where it starts, as a scenario's start: the system (a practice ground of its own is best: `hidden`, with its lanes listed on its own side only, so no one else's map shows it), the ship and where it is. Missions, the past and the backstory are left out of a lesson."
+        },
+        "steps": {
+          "description": "The steps, in order.",
+          "items": {
+            "$ref": "#/definitions/LessonStep"
+          },
+          "type": "array"
+        },
+        "teaches": {
+          "$ref": "#/definitions/Teaches",
+          "description": "The way of playing it teaches: offered only to players who play that way."
+        }
+      },
+      "required": [
+        "name",
+        "start",
+        "steps"
+      ],
+      "type": "object"
+    },
+    "LessonGoal": {
+      "description": "What a lesson's step waits for.",
+      "oneOf": [
+        {
+          "description": "Nothing: the player reads it and taps Next.",
+          "enum": [
+            "read"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Fly a little way.",
+          "enum": [
+            "fly"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Come to a stop.",
+          "enum": [
+            "stop"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Zoom the view in or out.",
+          "enum": [
+            "zoom"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Target the step's ship.",
+          "enum": [
+            "target_ship"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Hit it.",
+          "enum": [
+            "hit"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Knock it out.",
+          "enum": [
+            "disable"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Board it.",
+          "enum": [
+            "board"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Target a world (or station) with a port.",
+          "enum": [
+            "target_world"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Land.",
+          "enum": [
+            "land"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Take off again.",
+          "enum": [
+            "take_off"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Open the star map.",
+          "enum": [
+            "map"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Set a course for a jump.",
+          "enum": [
+            "course"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Jump out: the lesson ends as the ship goes.",
+          "enum": [
+            "jump"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "LessonPatch": {
+      "additionalProperties": false,
+      "description": "A lesson in the controls: a practice ground of its own where nothing is at stake, and steps shown one at a time over the game, each with a pointer to what it's about, ticked off as the player does it. The main menu offers a lesson to players who play the way it `teaches`. A lesson is never saved: it ends as the last step is done (or when the player leaves it), and the player begins their own story, practises again or goes back to the menu.",
+      "properties": {
+        "about": {
+          "default": "",
+          "description": "A line under the button: what it is and how long it takes.",
+          "type": "string"
+        },
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "ships": {
+              "description": "Ships put there for practice.",
+              "items": {
+                "$ref": "#/definitions/LessonShip"
+              },
+              "type": "array"
+            },
+            "steps": {
+              "description": "The steps, in order.",
+              "items": {
+                "$ref": "#/definitions/LessonStep"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "done": {
+          "default": "",
+          "description": "What's said once every step is done.",
+          "type": "string"
+        },
+        "name": {
+          "description": "What the main menu's button says (\"Practice the touch controls\").",
+          "type": "string"
+        },
+        "scenario": {
+          "description": "The scenario whose rules and view it's played under (absent: the game's first).",
+          "type": "string"
+        },
+        "ships": {
+          "description": "Ships put there for practice.",
+          "items": {
+            "$ref": "#/definitions/LessonShip"
+          },
+          "type": "array"
+        },
+        "start": {
+          "$ref": "#/definitions/StartPatch",
+          "description": "Where it starts, as a scenario's start: the system (a practice ground of its own is best: `hidden`, with its lanes listed on its own side only, so no one else's map shows it), the ship and where it is. Missions, the past and the backstory are left out of a lesson."
+        },
+        "steps": {
+          "description": "The steps, in order.",
+          "items": {
+            "$ref": "#/definitions/LessonStep"
+          },
+          "type": "array"
+        },
+        "teaches": {
+          "$ref": "#/definitions/Teaches",
+          "description": "The way of playing it teaches: offered only to players who play that way."
+        }
+      },
+      "type": "object"
+    },
+    "LessonShip": {
+      "additionalProperties": false,
+      "description": "A ship put on a lesson's practice ground.",
+      "properties": {
+        "at": {
+          "description": "Where it is on the plane.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "dummy": {
+          "default": false,
+          "description": "A practice target: it carries no guns, never runs or leaves, and can be knocked out but never destroyed.",
+          "type": "boolean"
+        },
+        "heading": {
+          "default": 0.0,
+          "description": "Which way it faces, in degrees clockwise from up.",
+          "format": "float",
+          "type": "number"
+        },
+        "hull": {
+          "description": "Its hull (a ship id).",
+          "type": "string"
+        },
+        "name": {
+          "description": "What it's called (absent: the hull's name).",
+          "type": "string"
+        },
+        "wear": {
+          "default": 0.0,
+          "description": "How worn it looks, from 0 to 1.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "at",
+        "hull"
+      ],
+      "type": "object"
+    },
+    "LessonStep": {
+      "additionalProperties": false,
+      "description": "One step of a lesson.",
+      "properties": {
+        "goal": {
+          "$ref": "#/definitions/LessonGoal",
+          "description": "What has to happen for the step to be done."
+        },
+        "point": {
+          "default": [],
+          "description": "Where the step points. Ships and worlds are all marked in flight: `ship:<n>` (the lesson's nth ship, from 1) and `body:<id>` are ringed in the view, or pointed to by an arrow at its edge, with their names. Of the rest, the first that's on the screen shows: a gesture acted out by ghost fingers, `drag` (a finger dragged out from your ship), `fire` (a second finger held while one steers, toward the step's ship), `pinch` (two fingers spreading) and `you` (your ship); or a finger tapping something: the touch console's `console:menu`, `console:map`, `console:yours`, `console:radar`, `console:world`, `console:ship`, `console:course`, `console:log`, `console:fire`, `console:secondary` and `console:secondary_pick`; an entry in a console menu, `item:<id>` (`land`, `board`, `take`, `hail`, `next`, `jump`, `map`); on the star map, `map:<system id>` and `map:close`; in port, `port:takeoff`. A word after `@` is shown beside it (`body:hasp@no landing`); `@hold` shows a finger held down rather than a tap.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "say": {
+          "description": "What to do, in a sentence or two. `{key:<act>}` names a control as it's bound now.",
+          "type": "string"
+        },
+        "ship": {
+          "description": "The lesson's ship a step about a ship means, from 1 (absent: the first).",
+          "format": "uint",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "title": {
+          "description": "A word or two at the top of the step (\"Fly\", \"Fire\").",
+          "type": "string"
+        }
+      },
+      "required": [
+        "goal",
+        "say",
+        "title"
+      ],
+      "type": "object"
+    },
     "Level": {
       "enum": [
         "scarce",
@@ -7243,6 +8596,39 @@
         "glut"
       ],
       "type": "string"
+    },
+    "LogoPlace": {
+      "description": "Where the logo goes on a start screen.",
+      "oneOf": [
+        {
+          "description": "In the middle, as with no picture.",
+          "enum": [
+            "middle"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "In the left third, down the middle.",
+          "enum": [
+            "left"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Across the top, centred.",
+          "enum": [
+            "top"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "In the upper left.",
+          "enum": [
+            "upper_left"
+          ],
+          "type": "string"
+        }
+      ]
     },
     "LowFuel": {
       "description": "What a wormhole does with a ship that goes in with less than one jump's fuel in the tank.",
@@ -7376,6 +8762,176 @@
           "description": "How far it's enlarged: 1 just covers the map; 2 shows half of it across.",
           "format": "float",
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "MeetShip": {
+      "additionalProperties": false,
+      "description": "The ship a meet mission is to find and hail, where it might be, and what wins it over.",
+      "properties": {
+        "captain": {
+          "description": "Its captain's name, for the comm. Absent: someone made up.",
+          "type": "string"
+        },
+        "faction": {
+          "description": "Who it flies for (a faction). Absent: nobody's.",
+          "type": "string"
+        },
+        "hello": {
+          "description": "What its captain says when hailed, before anything else (`{pilot}`, `{ship}`, `{target}`).",
+          "type": "string"
+        },
+        "hulls": {
+          "description": "Its hull: one of these, picked when the job is offered.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "names": {
+          "default": [],
+          "description": "One is picked as the ship's name (`{target}` in the job's words). Absent: the ship names the game gives.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "patience": {
+          "default": 0,
+          "description": "How many hails it answers before it's had enough: the next one upsets it, and the job fails. 0, the default: it never tires of the player.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "pitches": {
+          "description": "What the player may say: each a choice on the comm, with its answer. A pitch that `wins` does the job. None: hailing it is enough (it takes what the job carries).",
+          "items": {
+            "$ref": "#/definitions/Pitch"
+          },
+          "type": "array"
+        },
+        "search": {
+          "default": 3,
+          "description": "How many systems the search area spans, 1 to 8: the ship's own and the nearest others to it. The map circles them all, and the ship is in only one. 1: the map points at it.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "upset": {
+          "default": "",
+          "description": "What its captain says when upset.",
+          "type": "string"
+        },
+        "upset_does": {
+          "$ref": "#/definitions/Upset",
+          "description": "What it does when upset: \"flee\" (the default: it jumps out) or \"attack\"."
+        },
+        "won": {
+          "description": "What its captain says once won over, or handed what the job carries.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hello",
+        "hulls",
+        "won"
+      ],
+      "type": "object"
+    },
+    "MeetShipPatch": {
+      "additionalProperties": false,
+      "description": "The ship a meet mission is to find and hail, where it might be, and what wins it over.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "hulls": {
+              "description": "Its hull: one of these, picked when the job is offered.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "names": {
+              "default": [],
+              "description": "One is picked as the ship's name (`{target}` in the job's words). Absent: the ship names the game gives.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "pitches": {
+              "description": "What the player may say: each a choice on the comm, with its answer. A pitch that `wins` does the job. None: hailing it is enough (it takes what the job carries).",
+              "items": {
+                "$ref": "#/definitions/Pitch"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "captain": {
+          "description": "Its captain's name, for the comm. Absent: someone made up.",
+          "type": "string"
+        },
+        "faction": {
+          "description": "Who it flies for (a faction). Absent: nobody's.",
+          "type": "string"
+        },
+        "hello": {
+          "description": "What its captain says when hailed, before anything else (`{pilot}`, `{ship}`, `{target}`).",
+          "type": "string"
+        },
+        "hulls": {
+          "description": "Its hull: one of these, picked when the job is offered.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "names": {
+          "default": [],
+          "description": "One is picked as the ship's name (`{target}` in the job's words). Absent: the ship names the game gives.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "patience": {
+          "default": 0,
+          "description": "How many hails it answers before it's had enough: the next one upsets it, and the job fails. 0, the default: it never tires of the player.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "pitches": {
+          "description": "What the player may say: each a choice on the comm, with its answer. A pitch that `wins` does the job. None: hailing it is enough (it takes what the job carries).",
+          "items": {
+            "$ref": "#/definitions/Pitch"
+          },
+          "type": "array"
+        },
+        "search": {
+          "default": 3,
+          "description": "How many systems the search area spans, 1 to 8: the ship's own and the nearest others to it. The map circles them all, and the ship is in only one. 1: the map points at it.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "upset": {
+          "default": "",
+          "description": "What its captain says when upset.",
+          "type": "string"
+        },
+        "upset_does": {
+          "$ref": "#/definitions/Upset",
+          "description": "What it does when upset: \"flee\" (the default: it jumps out) or \"attack\"."
+        },
+        "won": {
+          "description": "What its captain says once won over, or handed what the job carries.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -7605,6 +9161,10 @@
         "kind": {
           "$ref": "#/definitions/MissionKind"
         },
+        "meet": {
+          "$ref": "#/definitions/MeetShip",
+          "description": "The ship to find and hail, and what wins it over (meet)."
+        },
         "name": {
           "description": "Its title in lists.",
           "type": "string"
@@ -7737,6 +9297,13 @@
           "description": "Done the moment its `goal` holds (a condition: a flag a switch sets, kills, anything), and paid on the spot. Its `to` (bodies or systems) is only where the map points.",
           "enum": [
             "task"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Find a ship (`meet`) somewhere in a search area of a few systems, which the map circles, and hail it ({key:hail}): done once it's won over by the right words (`meet.pitches`), or, with none, as soon as it's hailed and takes what the job carries (`cargo`). Paid on the spot.",
+          "enum": [
+            "meet"
           ],
           "type": "string"
         }
@@ -7923,6 +9490,10 @@
         },
         "kind": {
           "$ref": "#/definitions/MissionKind"
+        },
+        "meet": {
+          "$ref": "#/definitions/MeetShipPatch",
+          "description": "The ship to find and hail, and what wins it over (meet)."
         },
         "name": {
           "description": "Its title in lists.",
@@ -8274,6 +9845,10 @@
       "additionalProperties": false,
       "description": "A nebula on a galaxy's map: a cloud round some of its systems, drawn whether or not they're charted (it's seen from afar), with its name. A system's facts say it lies in it.",
       "properties": {
+        "arc": {
+          "$ref": "#/definitions/NebulaArc",
+          "description": "Drawn as an arc round the middle of its systems (a horseshoe, a crescent), not a cloud round each."
+        },
         "color": {
           "default": [
             0.550000011920929,
@@ -8318,6 +9893,49 @@
       "required": [
         "name",
         "systems"
+      ],
+      "type": "object"
+    },
+    "NebulaArc": {
+      "additionalProperties": false,
+      "description": "A nebula's arc on the map: a band bent round a middle point, open on one side.",
+      "properties": {
+        "centre": {
+          "description": "Its middle, in the map's units. Absent: the middle of its systems.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "gap": {
+          "default": 100.0,
+          "description": "How wide the opening is, in degrees (0 a full ring, 300 a short curve).",
+          "format": "float",
+          "type": "number"
+        },
+        "open": {
+          "default": 180.0,
+          "description": "Which way its open side faces: degrees, 0 up the map, 90 to the right.",
+          "format": "float",
+          "type": "number"
+        },
+        "radius": {
+          "description": "How far the band runs from the middle, in the map's units.",
+          "format": "float",
+          "type": "number"
+        },
+        "width": {
+          "default": 1.0,
+          "description": "How thick the band is, as a share of `reach` (1, the default: as thick as the cloud round a system).",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "radius"
       ],
       "type": "object"
     },
@@ -8383,8 +10001,37 @@
           "format": "float",
           "type": "number"
         },
+        "eccentricity": {
+          "default": 0.0,
+          "description": "How far the orbit is drawn out from a circle, 0 to 0.99: a comet's long, thin ellipse is about 0.97. With it, `radius` is half the ellipse's length (its semi-major axis) and `angle` is where the body comes nearest the star. It sweeps fastest there and dawdles far out, as anything on such an orbit does.",
+          "format": "float",
+          "type": "number"
+        },
+        "period": {
+          "default": 0.0,
+          "description": "How long the body takes to go round once, in seconds of play. Absent or 0: it stays where it is. Only for bodies nobody lands on: a comet, a rogue moon.",
+          "format": "float",
+          "type": "number"
+        },
+        "phase": {
+          "default": 0.0,
+          "description": "Where it is on its way round when a pilot first starts out, 0 to 1: 0 nearest the star, 0.5 farthest out.",
+          "format": "float",
+          "type": "number"
+        },
         "radius": {
           "description": "Distance from the star on the flight plane.",
+          "format": "float",
+          "type": "number"
+        },
+        "retrograde": {
+          "default": false,
+          "description": "Goes round anticlockwise on the map (the other way from the way `angle` counts).",
+          "type": "boolean"
+        },
+        "squeeze": {
+          "default": 0.0,
+          "description": "How its distance from the star is drawn in, for a system whose worlds' distances are squeezed to fit (as Sol's are: a square root, 0.5): the body's true distance, in semi-major axes, is raised to this power before `radius` scales it. 1, or absent: the ellipse as it is.",
           "format": "float",
           "type": "number"
         },
@@ -8408,8 +10055,37 @@
           "format": "float",
           "type": "number"
         },
+        "eccentricity": {
+          "default": 0.0,
+          "description": "How far the orbit is drawn out from a circle, 0 to 0.99: a comet's long, thin ellipse is about 0.97. With it, `radius` is half the ellipse's length (its semi-major axis) and `angle` is where the body comes nearest the star. It sweeps fastest there and dawdles far out, as anything on such an orbit does.",
+          "format": "float",
+          "type": "number"
+        },
+        "period": {
+          "default": 0.0,
+          "description": "How long the body takes to go round once, in seconds of play. Absent or 0: it stays where it is. Only for bodies nobody lands on: a comet, a rogue moon.",
+          "format": "float",
+          "type": "number"
+        },
+        "phase": {
+          "default": 0.0,
+          "description": "Where it is on its way round when a pilot first starts out, 0 to 1: 0 nearest the star, 0.5 farthest out.",
+          "format": "float",
+          "type": "number"
+        },
         "radius": {
           "description": "Distance from the star on the flight plane.",
+          "format": "float",
+          "type": "number"
+        },
+        "retrograde": {
+          "default": false,
+          "description": "Goes round anticlockwise on the map (the other way from the way `angle` counts).",
+          "type": "boolean"
+        },
+        "squeeze": {
+          "default": 0.0,
+          "description": "How its distance from the star is drawn in, for a system whose worlds' distances are squeezed to fit (as Sol's are: a square root, 0.5): the body's true distance, in semi-major axes, is raised to this power before `radius` scales it. 1, or absent: the ellipse as it is.",
           "format": "float",
           "type": "number"
         },
@@ -8498,7 +10174,7 @@
         },
         "look": {
           "$ref": "#/definitions/FittingLook",
-          "description": "How it's drawn on a ship, its own way: pieces of its own, and how it attaches (which says where it goes on each hull). Without one (or with no pieces), `part` draws it."
+          "description": "How it's drawn on a ship, its own way: pieces of its own, and how it attaches (which says where it goes on each hull). Without one (or with no pieces), `part` draws it. Its pieces are its picture in the outfitter too, even with `attach = \"inside\"`."
         },
         "mass": {
           "default": 0.0,
@@ -8544,10 +10220,18 @@
           "description": "A visible part it adds to the hull, drawn in the style of the ship's people: \"gun\", \"beam\", \"turret\", \"launcher\", \"scoop\", \"armor\", \"repair\", \"shield\", \"cargo\" or \"tank\". A `look` of its own is drawn instead.",
           "type": "string"
         },
+        "picture": {
+          "$ref": "#/definitions/ShopPicture",
+          "description": "Its picture in the outfitter, in place of the one the game draws (see `ShopPicture`). Without one, the outfitter draws it from its `look`, else as what it does (a gun, a tank, a shield…), built by the port's people."
+        },
         "price": {
           "format": "uint32",
           "minimum": 0.0,
           "type": "integer"
+        },
+        "radar": {
+          "$ref": "#/definitions/RadarSense",
+          "description": "What the ship's radar tells apart (see `RadarSense`). Without, every other ship is the same plain blip."
         },
         "shield_regen": {
           "default": 0.0,
@@ -8709,7 +10393,7 @@
         },
         "look": {
           "$ref": "#/definitions/FittingLookPatch",
-          "description": "How it's drawn on a ship, its own way: pieces of its own, and how it attaches (which says where it goes on each hull). Without one (or with no pieces), `part` draws it."
+          "description": "How it's drawn on a ship, its own way: pieces of its own, and how it attaches (which says where it goes on each hull). Without one (or with no pieces), `part` draws it. Its pieces are its picture in the outfitter too, even with `attach = \"inside\"`."
         },
         "mass": {
           "default": 0.0,
@@ -8755,10 +10439,18 @@
           "description": "A visible part it adds to the hull, drawn in the style of the ship's people: \"gun\", \"beam\", \"turret\", \"launcher\", \"scoop\", \"armor\", \"repair\", \"shield\", \"cargo\" or \"tank\". A `look` of its own is drawn instead.",
           "type": "string"
         },
+        "picture": {
+          "$ref": "#/definitions/ShopPicturePatch",
+          "description": "Its picture in the outfitter, in place of the one the game draws (see `ShopPicture`). Without one, the outfitter draws it from its `look`, else as what it does (a gun, a tank, a shield…), built by the port's people."
+        },
         "price": {
           "format": "uint32",
           "minimum": 0.0,
           "type": "integer"
+        },
+        "radar": {
+          "$ref": "#/definitions/RadarSensePatch",
+          "description": "What the ship's radar tells apart (see `RadarSense`). Without, every other ship is the same plain blip."
         },
         "shield_regen": {
           "default": 0.0,
@@ -8877,6 +10569,95 @@
           "description": "Bare ground.",
           "enum": [
             "none"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "Pattern": {
+      "description": "A backdrop's pattern (`Backdrop.pattern`).",
+      "oneOf": [
+        {
+          "description": "The wash alone.",
+          "enum": [
+            "plain"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Rings round the middle.",
+          "enum": [
+            "rings"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Slanting stripes.",
+          "enum": [
+            "stripes"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Chevrons pointing up.",
+          "enum": [
+            "chevrons"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A square grid.",
+          "enum": [
+            "grid"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A honeycomb.",
+          "enum": [
+            "hexes"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Rays from below the middle.",
+          "enum": [
+            "rays"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Rolling waves.",
+          "enum": [
+            "waves"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Crystal facets.",
+          "enum": [
+            "facets"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Rows of dots.",
+          "enum": [
+            "dots"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Upright bars.",
+          "enum": [
+            "bars"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A squid, its arms curling (an emblem).",
+          "enum": [
+            "squid"
           ],
           "type": "string"
         }
@@ -9285,6 +11066,30 @@
           "type": "string"
         }
       ]
+    },
+    "Pitch": {
+      "additionalProperties": false,
+      "description": "Something the player may say to a ship they've found, and what it answers.",
+      "properties": {
+        "reply": {
+          "description": "What the captain answers. For one that `wins`, said before the mission's `won`.",
+          "type": "string"
+        },
+        "says": {
+          "description": "What the player says (a button on the comm).",
+          "type": "string"
+        },
+        "wins": {
+          "default": false,
+          "description": "Whether it wins them over.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reply",
+        "says"
+      ],
+      "type": "object"
     },
     "Population": {
       "additionalProperties": false,
@@ -9801,6 +11606,75 @@
           "description": "Seconds the player has to follow a ship once it's gone: a countdown on screen with the key.",
           "format": "float",
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "Quarrel": {
+      "additionalProperties": false,
+      "description": "A quarrel over an open channel (a faction's `quarrels`).",
+      "properties": {
+        "chance": {
+          "default": 0.25,
+          "description": "The chance each minute it flares up while ships of both are in the system with the player (0 to 1).",
+          "format": "float",
+          "type": "number"
+        },
+        "exchanges": {
+          "description": "What's said: one exchange picked each time, its lines said one after another.",
+          "items": {
+            "items": {
+              "$ref": "#/definitions/ChannelLine"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "when": {
+          "$ref": "#/definitions/Condition",
+          "description": "Only while this holds. Absent: always."
+        },
+        "with": {
+          "description": "The faction it quarrels with.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exchanges",
+        "with"
+      ],
+      "type": "object"
+    },
+    "RadarSense": {
+      "additionalProperties": false,
+      "description": "What a radar outfit lets the radar tell apart. A ship's radar alone shows every other ship as the same plain blip (its own escorts and fighters apart); fitted together, outfits add up.",
+      "properties": {
+        "attitude": {
+          "default": false,
+          "description": "Reads other ships' transponders: each blip in the colour of how its ship regards you (friendly, neutral, hostile, disabled), and creatures told from ships.",
+          "type": "boolean"
+        },
+        "mass": {
+          "default": false,
+          "description": "Sounds other ships' mass: each blip drawn as big as its ship.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "RadarSensePatch": {
+      "additionalProperties": false,
+      "description": "What a radar outfit lets the radar tell apart. A ship's radar alone shows every other ship as the same plain blip (its own escorts and fighters apart); fitted together, outfits add up.",
+      "properties": {
+        "attitude": {
+          "default": false,
+          "description": "Reads other ships' transponders: each blip in the colour of how its ship regards you (friendly, neutral, hostile, disabled), and creatures told from ships.",
+          "type": "boolean"
+        },
+        "mass": {
+          "default": false,
+          "description": "Sounds other ships' mass: each blip drawn as big as its ship.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -11374,6 +13248,12 @@
           "minItems": 3,
           "type": "array"
         },
+        "split": {
+          "default": 0.0,
+          "description": "Broken clean in two: how far the halves have drifted apart, in the world's radii, 0 to 2. They part along `wound`, leaning toward the viewer, so the far half's broken face shows: its crust, its mantle churning, its core glowing `core`. Leave `broken` at 0 with it.",
+          "format": "float",
+          "type": "number"
+        },
         "stretch": {
           "default": 1.0,
           "description": "How long it is along its long axis against its waist: 1.6 pulls it into an egg, 0.8 squashes it. Its volume stays the same.",
@@ -11446,6 +13326,12 @@
           "maxItems": 3,
           "minItems": 3,
           "type": "array"
+        },
+        "split": {
+          "default": 0.0,
+          "description": "Broken clean in two: how far the halves have drifted apart, in the world's radii, 0 to 2. They part along `wound`, leaning toward the viewer, so the far half's broken face shows: its crust, its mantle churning, its core glowing `core`. Leave `broken` at 0 with it.",
+          "format": "float",
+          "type": "number"
         },
         "stretch": {
           "default": 1.0,
@@ -12070,6 +13956,10 @@
           "description": "Outfits it comes with (outfit id → how many).",
           "type": "object"
         },
+        "picture": {
+          "$ref": "#/definitions/ShopPicture",
+          "description": "Its picture in the shipyard, in place of the hull the game draws there (see `ShopPicture`)."
+        },
         "price": {
           "format": "uint32",
           "minimum": 0.0,
@@ -12146,6 +14036,12 @@
           "default": {},
           "description": "Weapons built into the hull (weapon id → how many), which can't be sold.",
           "type": "object"
+        },
+        "weave": {
+          "default": 0.0,
+          "description": "Never flies straight: going about its business it swings from side to side as it goes, this far either way (degrees, 0 to 70).",
+          "format": "float",
+          "type": "number"
         }
       },
       "required": [
@@ -12178,6 +14074,10 @@
             "$ref": "#/definitions/Hardpoint"
           },
           "type": "array"
+        },
+        "ink": {
+          "$ref": "#/definitions/Ink",
+          "description": "A splotch of ink across the top of its bow, running back in drips: a mark of who it flies for."
         },
         "lamps": {
           "$ref": "#/definitions/Lamps",
@@ -12332,6 +14232,10 @@
             "$ref": "#/definitions/Hardpoint"
           },
           "type": "array"
+        },
+        "ink": {
+          "$ref": "#/definitions/InkPatch",
+          "description": "A splotch of ink across the top of its bow, running back in drips: a mark of who it flies for."
         },
         "lamps": {
           "$ref": "#/definitions/LampsPatch",
@@ -12635,6 +14539,10 @@
           "description": "Outfits it comes with (outfit id → how many).",
           "type": "object"
         },
+        "picture": {
+          "$ref": "#/definitions/ShopPicturePatch",
+          "description": "Its picture in the shipyard, in place of the hull the game draws there (see `ShopPicture`)."
+        },
         "price": {
           "format": "uint32",
           "minimum": 0.0,
@@ -12711,6 +14619,37 @@
           "default": {},
           "description": "Weapons built into the hull (weapon id → how many), which can't be sold.",
           "type": "object"
+        },
+        "weave": {
+          "default": 0.0,
+          "description": "Never flies straight: going about its business it swings from side to side as it goes, this far either way (degrees, 0 to 70).",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "ShopPicture": {
+      "additionalProperties": false,
+      "description": "A picture in the outfitter or the shipyard (an outfit's or a hull's `picture`, a backdrop's): a PNG or a JPEG from the plug-in's own folder, drawn in place of what the game would draw.",
+      "properties": {
+        "file": {
+          "description": "The file: `pictures/cutter.png`. Files are looked for from the top plug-in down. At most 8192 pixels on a side. A picture about half again as wide as it's high fits best; the part outside the frame is cut off, never squeezed. A PNG may leave its background clear, to stand over the backdrop.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "type": "object"
+    },
+    "ShopPicturePatch": {
+      "additionalProperties": false,
+      "description": "A picture in the outfitter or the shipyard (an outfit's or a hull's `picture`, a backdrop's): a PNG or a JPEG from the plug-in's own folder, drawn in place of what the game would draw.",
+      "properties": {
+        "file": {
+          "description": "The file: `pictures/cutter.png`. Files are looked for from the top plug-in down. At most 8192 pixels on a side. A picture about half again as wide as it's high fits best; the part outside the frame is cut off, never squeezed. A PNG may leave its background clear, to stand over the backdrop.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -13415,6 +15354,108 @@
           "default": "",
           "description": "Said as the first come through.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Splash": {
+      "additionalProperties": false,
+      "description": "A start screen: a picture filling the window behind the logo and the loading bar while the game starts, from its very first moment. Each start shows the next one, in turn (by `order`, then by id), so a plug-in's own join the turn; a total conversion shows only its own, and with none, the logo stands on black. Leave room where the logo goes (`logo`) and along the bottom for the bar, darkened enough for them to read against.",
+      "properties": {
+        "at": {
+          "default": [
+            0.5,
+            0.5
+          ],
+          "description": "Which point of the picture is kept in view when the window's shape crops it, `[across, down]` from 0 to 1: `[0.5, 0.5]` its middle.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "caption": {
+          "description": "A line in small letters in the bottom right corner: whose picture it is, say.",
+          "type": "string"
+        },
+        "file": {
+          "description": "The picture, a PNG or a JPEG from the plug-in's own folder: `pictures/splash/dawn.jpg`. Files are looked for from the top plug-in down. At most 8192 pixels on a side; it's drawn to cover the window, so 1920 by 1080 or so is plenty, and a window of another shape sees less of its sides or of its top and bottom.",
+          "type": "string"
+        },
+        "logo": {
+          "$ref": "#/definitions/LogoPlace",
+          "description": "Where the logo goes on it."
+        },
+        "order": {
+          "default": 0,
+          "description": "Where it comes in the turn (lowest first; then by id).",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "type": "object"
+    },
+    "SplashPatch": {
+      "additionalProperties": false,
+      "description": "A start screen: a picture filling the window behind the logo and the loading bar while the game starts, from its very first moment. Each start shows the next one, in turn (by `order`, then by id), so a plug-in's own join the turn; a total conversion shows only its own, and with none, the logo stands on black. Leave room where the logo goes (`logo`) and along the bottom for the bar, darkened enough for them to read against.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "at": {
+              "default": [
+                0.5,
+                0.5
+              ],
+              "description": "Which point of the picture is kept in view when the window's shape crops it, `[across, down]` from 0 to 1: `[0.5, 0.5]` its middle.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "at": {
+          "default": [
+            0.5,
+            0.5
+          ],
+          "description": "Which point of the picture is kept in view when the window's shape crops it, `[across, down]` from 0 to 1: `[0.5, 0.5]` its middle.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "caption": {
+          "description": "A line in small letters in the bottom right corner: whose picture it is, say.",
+          "type": "string"
+        },
+        "file": {
+          "description": "The picture, a PNG or a JPEG from the plug-in's own folder: `pictures/splash/dawn.jpg`. Files are looked for from the top plug-in down. At most 8192 pixels on a side; it's drawn to cover the window, so 1920 by 1080 or so is plenty, and a window of another shape sees less of its sides or of its top and bottom.",
+          "type": "string"
+        },
+        "logo": {
+          "$ref": "#/definitions/LogoPlace",
+          "description": "Where the logo goes on it."
+        },
+        "order": {
+          "default": 0,
+          "description": "Where it comes in the turn (lowest first; then by id).",
+          "format": "int32",
+          "type": "integer"
         }
       },
       "type": "object"
@@ -15250,6 +17291,167 @@
       },
       "type": "object"
     },
+    "Tail": {
+      "additionalProperties": false,
+      "description": "A comet's tails: a straight, bluish one of gas, blown straight back from the star, and a broader, paler one of dust, curving back along the way the comet came; and the glowing haze round its head. They grow as it comes in toward the star and fade as it goes out.",
+      "properties": {
+        "dust": {
+          "default": [
+            1.5,
+            1.350000023841858,
+            1.0499999523162842
+          ],
+          "description": "The dust tail's colour, and the haze round the head's.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "gas": {
+          "default": [
+            0.550000011920929,
+            0.8500000238418579,
+            1.600000023841858
+          ],
+          "description": "The gas tail's colour, linear RGB (above 1 glows).",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "length": {
+          "description": "How long the tails are at their longest, nearest the star, in the plane's units.",
+          "format": "float",
+          "type": "number"
+        },
+        "reach": {
+          "description": "Out to how far from the star they show at all, in the plane's units.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "length",
+        "reach"
+      ],
+      "type": "object"
+    },
+    "TailPatch": {
+      "additionalProperties": false,
+      "description": "A comet's tails: a straight, bluish one of gas, blown straight back from the star, and a broader, paler one of dust, curving back along the way the comet came; and the glowing haze round its head. They grow as it comes in toward the star and fade as it goes out.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "dust": {
+              "default": [
+                1.5,
+                1.350000023841858,
+                1.0499999523162842
+              ],
+              "description": "The dust tail's colour, and the haze round the head's.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "gas": {
+              "default": [
+                0.550000011920929,
+                0.8500000238418579,
+                1.600000023841858
+              ],
+              "description": "The gas tail's colour, linear RGB (above 1 glows).",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "dust": {
+          "default": [
+            1.5,
+            1.350000023841858,
+            1.0499999523162842
+          ],
+          "description": "The dust tail's colour, and the haze round the head's.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "gas": {
+          "default": [
+            0.550000011920929,
+            0.8500000238418579,
+            1.600000023841858
+          ],
+          "description": "The gas tail's colour, linear RGB (above 1 glows).",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "length": {
+          "description": "How long the tails are at their longest, nearest the star, in the plane's units.",
+          "format": "float",
+          "type": "number"
+        },
+        "reach": {
+          "description": "Out to how far from the star they show at all, in the plane's units.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "Teaches": {
+      "description": "The way of playing a lesson teaches.",
+      "oneOf": [
+        {
+          "description": "Fingers on a touch screen.",
+          "enum": [
+            "touch"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A keyboard and mouse.",
+          "enum": [
+            "keyboard"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A controller.",
+          "enum": [
+            "controller"
+          ],
+          "type": "string"
+        }
+      ]
+    },
     "Temper": {
       "additionalProperties": false,
       "description": "How a creature takes being attacked. It never starts a fight.",
@@ -15600,6 +17802,25 @@
         }
       ]
     },
+    "Upset": {
+      "description": "What an upset ship does.",
+      "oneOf": [
+        {
+          "description": "It jumps out, and the job fails.",
+          "enum": [
+            "flee"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "It turns on the player, and the job fails.",
+          "enum": [
+            "attack"
+          ],
+          "type": "string"
+        }
+      ]
+    },
     "View": {
       "additionalProperties": false,
       "description": "The camera and the depth layers. Depths follow the data convention: negative is toward the viewer (the foreground), positive is behind the flight plane. A scenario sets the sense of scale here: a near camera makes ships big and space small, a far one the reverse.",
@@ -15633,6 +17854,12 @@
         "camera_tilt": {
           "default": 24.0,
           "description": "Degrees the camera leans back from looking straight down on the plane.",
+          "format": "float",
+          "type": "number"
+        },
+        "fight_widen": {
+          "default": 1.2999999523162842,
+          "description": "While ships have you targeted, the view draws back so the nearest two stay in sight, by at most this much. It eases back once they're gone. 1 or less: off.",
           "format": "float",
           "type": "number"
         },
@@ -15758,6 +17985,12 @@
         "camera_tilt": {
           "default": 24.0,
           "description": "Degrees the camera leans back from looking straight down on the plane.",
+          "format": "float",
+          "type": "number"
+        },
+        "fight_widen": {
+          "default": 1.2999999523162842,
+          "description": "While ships have you targeted, the view draws back so the nearest two stay in sight, by at most this much. It eases back once they're gone. 1 or less: off.",
           "format": "float",
           "type": "number"
         },
@@ -15920,6 +18153,25 @@
           "type": "number"
         }
       },
+      "type": "object"
+    },
+    "War": {
+      "additionalProperties": false,
+      "description": "A war that breaks out once something comes to pass (a faction's `wars`).",
+      "properties": {
+        "when": {
+          "$ref": "#/definitions/Condition",
+          "description": "While this holds (a condition)."
+        },
+        "with": {
+          "description": "The faction it's at war with.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "when",
+        "with"
+      ],
       "type": "object"
     },
     "Wary": {
@@ -17403,9 +19655,85 @@
         }
       },
       "type": "object"
+    },
+    "Worship": {
+      "additionalProperties": false,
+      "description": "A port's place of worship (a body's `worship`), in place of its bar.",
+      "properties": {
+        "about": {
+          "default": "",
+          "description": "What the place is, a line or two under its name.",
+          "type": "string"
+        },
+        "heading": {
+          "default": "At worship",
+          "description": "Over the faithful, as a bar's \"Who's in\" (\"At prayer\").",
+          "type": "string"
+        },
+        "litany": {
+          "default": [],
+          "description": "What's being read out as the player comes in: one picked each visit.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name, on the tab and over it (\"The Fount\").",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "WorshipPatch": {
+      "additionalProperties": false,
+      "description": "A port's place of worship (a body's `worship`), in place of its bar.",
+      "properties": {
+        "about": {
+          "default": "",
+          "description": "What the place is, a line or two under its name.",
+          "type": "string"
+        },
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "litany": {
+              "default": [],
+              "description": "What's being read out as the player comes in: one picked each visit.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "heading": {
+          "default": "At worship",
+          "description": "Over the faithful, as a bar's \"Who's in\" (\"At prayer\").",
+          "type": "string"
+        },
+        "litany": {
+          "default": [],
+          "description": "What's being read out as the player comes in: one picked each visit.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its name, on the tab and over it (\"The Fount\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "description": "A data file of EV: Zenith (a plug-in's `data/**/*.toml`): records as `[<kind>.<id>]`, changes as `[patch.<kind>.<id>]`, removals as `[remove]`. The plug-in guide: https://github.com/tagban/EV-Zenith/blob/main/docs/plugins/README.md",
+  "description": "A data file of ClassicTwist: Hyperwake (a plug-in's `data/**/*.toml`): records as `[<kind>.<id>]`, changes as `[patch.<kind>.<id>]`, removals as `[remove]`. The plug-in guide: https://github.com/tagban/Hyperwake/blob/main/docs/plugins/README.md",
   "properties": {
     "arrest": {
       "additionalProperties": {
@@ -17503,6 +19831,13 @@
         "$ref": "#/definitions/Hail"
       },
       "description": "`[hail.<id>]` records. A message from another ship's captain, shown in flight with who sent it and from what ship. The ship comes alongside as it hails and keeps station while the captain talks, then goes on its way. A hail comes in by itself at its moment (`on`), when its conditions hold and its chance comes up, a few seconds later (`delay`); or when a mission or an arrival event sends it (`effects.hail`).",
+      "type": "object"
+    },
+    "lesson": {
+      "additionalProperties": {
+        "$ref": "#/definitions/Lesson"
+      },
+      "description": "`[lesson.<id>]` records. A lesson in the controls: a practice ground of its own where nothing is at stake, and steps shown one at a time over the game, each with a pointer to what it's about, ticked off as the player does it. The main menu offers a lesson to players who play the way it `teaches`. A lesson is never saved: it ends as the last step is done (or when the player leaves it), and the player begins their own story, practises again or goes back to the menu.",
       "type": "object"
     },
     "mission": {
@@ -17642,6 +19977,13 @@
           "description": "`[patch.hail.<id>]`: changes to a `hail` record from the base game or a layer below. Only the fields given change; tables merge, lists are replaced (or added to, under `append`).",
           "type": "object"
         },
+        "lesson": {
+          "additionalProperties": {
+            "$ref": "#/definitions/LessonPatch"
+          },
+          "description": "`[patch.lesson.<id>]`: changes to a `lesson` record from the base game or a layer below. Only the fields given change; tables merge, lists are replaced (or added to, under `append`).",
+          "type": "object"
+        },
         "mission": {
           "additionalProperties": {
             "$ref": "#/definitions/MissionPatch"
@@ -17759,6 +20101,13 @@
             "$ref": "#/definitions/SpeciesPatch"
           },
           "description": "`[patch.species.<id>]`: changes to a `species` record from the base game or a layer below. Only the fields given change; tables merge, lists are replaced (or added to, under `append`).",
+          "type": "object"
+        },
+        "splash": {
+          "additionalProperties": {
+            "$ref": "#/definitions/SplashPatch"
+          },
+          "description": "`[patch.splash.<id>]`: changes to a `splash` record from the base game or a layer below. Only the fields given change; tables merge, lists are replaced (or added to, under `append`).",
           "type": "object"
         },
         "storyline": {
@@ -17936,6 +20285,13 @@
           },
           "type": "array"
         },
+        "lesson": {
+          "description": "The ids of `lesson` records to take away.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "mission": {
           "description": "The ids of `mission` records to take away.",
           "items": {
@@ -18055,6 +20411,13 @@
           },
           "type": "array"
         },
+        "splash": {
+          "description": "The ids of `splash` records to take away.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "storyline": {
           "description": "The ids of `storyline` records to take away.",
           "items": {
@@ -18156,6 +20519,13 @@
       "description": "`[species.<id>]` records.",
       "type": "object"
     },
+    "splash": {
+      "additionalProperties": {
+        "$ref": "#/definitions/Splash"
+      },
+      "description": "`[splash.<id>]` records. A start screen: a picture filling the window behind the logo and the loading bar while the game starts, from its very first moment. Each start shows the next one, in turn (by `order`, then by id), so a plug-in's own join the turn; a total conversion shows only its own, and with none, the logo stands on black. Leave room where the logo goes (`logo`) and along the bottom for the bar, darkened enough for them to read against.",
+      "type": "object"
+    },
     "storyline": {
       "additionalProperties": {
         "$ref": "#/definitions/Storyline"
@@ -18199,6 +20569,6 @@
       "type": "object"
     }
   },
-  "title": "EV: Zenith data file",
+  "title": "Hyperwake data file",
   "type": "object"
 }

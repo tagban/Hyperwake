@@ -1,5 +1,5 @@
 {
-  "$id": "https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/mod.schema.json",
+  "$id": "https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/mod.schema.json",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
   "definitions": {
@@ -93,7 +93,7 @@
       "type": "object"
     }
   },
-  "description": "A plug-in's `mod.toml`: its `[mod]` table says what it is. The plug-in guide: https://github.com/tagban/EV-Zenith/blob/main/docs/plugins/README.md",
+  "description": "A plug-in's `mod.toml`: its `[mod]` table says what it is. The plug-in guide: https://github.com/tagban/Hyperwake/blob/main/docs/plugins/README.md",
   "properties": {
     "mod": {
       "allOf": [
@@ -107,6 +107,6 @@
   "required": [
     "mod"
   ],
-  "title": "EV: Zenith plug-in (mod.toml)",
+  "title": "Hyperwake plug-in (mod.toml)",
   "type": "object"
 }

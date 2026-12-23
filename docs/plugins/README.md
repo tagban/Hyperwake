@@ -1,4 +1,4 @@
-# Making plug-ins for EV: Zenith
+# Making plug-ins for ClassicTwist: Hyperwake
 
 Everything in the game is data: the systems and their worlds, the ships, outfits and weapons,
 the factions and their traffic, the missions, the people in the bars, the six species, the
@@ -42,8 +42,17 @@ The game loads every folder in its plug-ins folder that has a `mod.toml`:
 | System | Plug-ins folder |
 |---|---|
 | macOS | `~/Library/Application Support/EV Zenith/plugins` (in Finder: Go → Go to Folder…, and paste it; make the folder if it isn't there) |
-| Windows | `plugins`, inside the `EV Zenith` folder beside `EV Zenith.exe` |
-| Linux | `plugins`, inside the `ev-zenith` folder beside the `ev-zenith` program |
+| Windows | `plugins`, inside the `Hyperwake` folder beside `Hyperwake.exe` |
+| Linux | `plugins`, inside the `hyperwake` folder beside the `hyperwake` program |
+| iPhone and iPad | In the Files app: *On My iPhone* (or *On My iPad*), *Hyperwake*, *Plug-ins* |
+
+**On an iPhone or iPad**, open a plug-in's zip in the game: in the Files app (Safari's downloads
+are there too), touch and hold the zip, then *Open With* (or *Share*) and *Hyperwake*. The game
+unpacks it into its plug-ins folder, turns it on and says so; it loads at the main menu. A newer
+copy of a plug-in you have takes the old one's place, from the next time the game starts. The
+zip's `mod.toml` must be at its top or inside its one folder; a zip without one is turned away,
+as is one that would unpack to more than 512 MB. You can also unzip a plug-in in the Files app
+and move its folder into *Plug-ins* yourself.
 
 You can also name plug-ins when starting the game from a terminal, `--plugin <folder>` (as many
 times as you like), skip the plug-ins folder with `--no-plugins`, or point the game at another
@@ -67,19 +76,19 @@ isn't there yet. The game remembers your switches.
 
 **Each plug-in is for one game.** A total conversion (a whole game of its own, such as
 [The Orchard](#total-conversions)) is a game; a plug-in that names a conversion in `requires` is
-for that conversion; every other plug-in is for EV: Zenith itself. Only the game being played
+for that conversion; every other plug-in is for Hyperwake itself. Only the game being played
 loads, with its own plug-ins, so a plug-in made for the base game never gets in a conversion's
 way, or the other way round.
 
 **Playing a total conversion:**
 
 1. Put its folder in the plug-ins folder (the folder that holds its `mod.toml`, not a zip of it).
-2. Start the game. The main menu lists it under **Games**, beside EV: Zenith: click it. Its own
+2. Start the game. The main menu lists it under **Games**, beside Hyperwake: click it. Its own
    logo, name and colours come up, and the game remembers it: it starts in it next time.
 3. Its pilots are kept apart from the base game's (in a folder of their own, inside the pilots
    folder, named by the conversion's id), so your own pilots are safe while you play it.
 
-**Going back to the base game:** click EV: Zenith under Games. Your base-game pilots are all
+**Going back to the base game:** click Hyperwake under Games. Your base-game pilots are all
 there.
 
 **A plug-in with problems** doesn't stop the game: it starts without the plug-ins folder's
@@ -96,8 +105,8 @@ the base game, so keep only one game's plug-ins in at a time.
 loads the ones you name whatever the switches say (a conversion named so is the game played), so
 
 ```bash
-# macOS; on Windows and Linux, run EV Zenith.exe or ev-zenith the same way
-"/Applications/EV Zenith.app/Contents/MacOS/EV Zenith" --no-plugins --plugin ~/Downloads/orchard
+# macOS; on Windows and Linux, run Hyperwake.exe or hyperwake the same way
+"/Applications/Hyperwake.app/Contents/MacOS/Hyperwake" --no-plugins --plugin ~/Downloads/orchard
 ```
 
 plays The Orchard whatever is in the plug-ins folder, and `--no-plugins` alone plays the base
@@ -212,7 +221,7 @@ where you buy a tractor and shake the apples off the trees (`data/farm.toml`, an
 
 ```bash
 # from a terminal (macOS; see "Checking your plug-in" for Windows and Linux)
-"/Applications/EV Zenith.app/Contents/MacOS/EV Zenith" --plugin path/to/orchard
+"/Applications/Hyperwake.app/Contents/MacOS/Hyperwake" --plugin path/to/orchard
 ```
 
 or copy its folder into your plug-ins folder and start the game (each release has it as a zip,
@@ -248,6 +257,7 @@ reported with its file and record.
 | `people` on a crowd, a person or a station | They're humans if the conversion has a `human` species, else its first species (by `order`). |
 | `theme` | The interface stays the built-in green. A scenario's `theme` sets where it starts. |
 | `logo`, `wordmark` (in `mod.toml`) | The game's own logo, with the conversion's name under it. |
+| `splash` | The loading screen and the title card show the logo on black (the game's own start screens go with its data). See [Start screens](#start-screens). |
 | `community` (in `mod.toml`) | The main menu and Settings link to the game's own Discord server. |
 | `music.title` | The title card and the main menu are silent. |
 | `sound` records | Silence for whatever names no sound. The game plays `land` and `take_off` by those ids. |
@@ -320,11 +330,11 @@ terminal with `--check-data`:
 
 ```bash
 # macOS
-"/Applications/EV Zenith.app/Contents/MacOS/EV Zenith" --check-data
-# Windows (Command Prompt, in the EV Zenith folder)
-"EV Zenith.exe" --check-data
-# Linux (in the ev-zenith folder)
-./ev-zenith --check-data
+"/Applications/Hyperwake.app/Contents/MacOS/Hyperwake" --check-data
+# Windows (Command Prompt, in the Hyperwake folder)
+"Hyperwake.exe" --check-data
+# Linux (in the hyperwake folder)
+./hyperwake --check-data
 ```
 
 It names each problem's file and record:
@@ -350,13 +360,13 @@ the game can tell, so run `--check-data` as well.
 Put this line at the very top of each data file, with a blank line after it:
 
 ```toml
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json
 ```
 
 and this one at the top of `mod.toml`:
 
 ```toml
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/mod.schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/mod.schema.json
 ```
 
 To the game it's a comment. The example plug-in's files start this way. Editors that read it:
@@ -374,9 +384,9 @@ The best examples are the game's own files. Every download has them, as the bott
 
 | System | Where the base game's data is |
 |---|---|
-| macOS | inside the app: right-click **EV Zenith** → Show Package Contents → `Contents/Resources/base/data` |
-| Windows | `EV Zenith/base/data` |
-| Linux | `ev-zenith/base/data` |
+| macOS | inside the app: right-click **Hyperwake** → Show Package Contents → `Contents/Resources/base/data` |
+| Windows | `Hyperwake/base/data` |
+| Linux | `hyperwake/base/data` |
 
 Read them, copy from them, but don't edit them: an update replaces them. Put your changes in a
 plug-in.
@@ -684,9 +694,11 @@ stations with a port, then the rest, the inner ones first.
 **Keys in words.** Players can change every key, and fly with a game controller, so a text that
 says "press L" may be wrong for them. Write `{key:<act>}` instead and the game names whatever
 they have for it now: `press {key:land}` reads "press L" on the keyboard as it came, "press B" with
-an Xbox controller in hand, and `press {key:autoland}` reads "hold B" there (a long press). It
-works in a hail's `text`, a mission's `offer`, `accept`, `done` and `fail`, and an outfit's
-`description`. The acts:
+an Xbox controller in hand, and `press {key:autoland}` reads "hold B" there (a long press); with
+touch controls, `press {key:map}` reads "tap Map". `{click}` reads "click", "tap" with touch
+controls, or "pick" with a controller: `{click} a system to set your course`. They work in a
+hail's `text`, a mission's `offer`, `accept`, `done` and `fail`, and an outfit's `description`.
+The acts:
 
 | Act | On the keyboard as it came |
 |---|---|
@@ -1266,11 +1278,35 @@ name = "Sorrel Mantle"
 price = 60000
 space = 4
 max = 1
-cloak = { drain = 4.0, reveal = 320.0, fade = 1.2, rest = 6.0 }   # all optional
+cloak = { drain = 4.0, reveal = 320.0, fade = 1.2, rest = 6.0, color = [0.4, 0.9, 0.6] }   # all optional
 ```
 
 `reveal` goes from 50 to 2000, `fade` (seconds to fade out and back) from 0.2 to 5, `rest` from 0
-to 30.
+to 30. `color` is the colour the pilot's whole view takes while the cloak is on, as if seen
+through its field, with the field's edge round the screen: give each maker's cloak its own. The
+base game has five: one nobody's, the Smokeglass Cloak (grey), and the governments' own (the
+Almoners' amber, the Hush's violet, the Unlit's red, the Sounding's sea-green).
+
+**Outlawed outfits.** A government can outlaw cloaks, or any outfits, in its space
+(`faction.forbids`). Its warships find them aboard any ship that comes within `scan`, switched
+on or off, and a cloak doesn't hide a ship from them there. The pilot is told to leave the
+system, and after `grace` seconds the warships open fire; each find puts `record` on the pilot's
+record with it (see **Criminal records**). Its ports won't let a ship carrying one land. A
+pilot whose standing with it reaches `trusted` is let be. The game warns pilots of all this:
+in the outfitter an outlawed outfit is marked, and its details carry a warning saying who
+outlaws it and what they do; buying one, or a job putting one aboard, says so in the log; a
+job's offer warns of an outlawed outfit it puts aboard; and the map's facts say what a system's
+government outlaws.
+
+```toml
+[faction.sorrel_wardens]
+# ...
+forbids = { cloaks = true, outfits = ["sorrel_lure"], trusted = 40.0, scan = 900.0, grace = 30.0, record = 3.0, found = "Warden patrol: your {outfit} is outlawed here. Leave within thirty seconds.", refused = "{port} won't take a ship carrying a {outfit}." }
+```
+
+`scan` goes from 100 to 5000 and `grace` from 0 to 120 seconds; `found` and `refused` are
+optional (`{outfit}` is the outfit's name, `{port}` the port's). In the base game the Meridian
+Directorate, the Littoral Assembly and the Kindred Hearths outlaw cloaks.
 
 **Ships full of something.** An explosion's `spray` throws out what the hull was full of: drops
 flung every way, slowing as they spread, and clouds of fine spray round the blast. The base
@@ -1321,6 +1357,22 @@ price = 9000
 space = 2
 max = 3
 jammer = 0.25     # a quarter of missiles lose the ship
+```
+
+**The radar.** A ship's radar alone shows every other ship as the same plain blip, all one size
+(the player's own escorts and fighters apart). An outfit's `radar` adds what it tells apart:
+`attitude` colours each blip by how its ship regards the player, and `mass` draws each as big as
+its ship. The base game's are the Transponder Reader and the Mass Sounder; one outfit can do both.
+Whatever the radar, a ship that has the player targeted is ringed in orange, with an arc on the
+radar's rim toward it and a TARGETED tag.
+
+```toml
+[outfit.sorrel_plotter]
+name = "Survey Plotter"
+price = 5500
+space = 1
+max = 1
+radar = { attitude = true, mass = true }
 ```
 
 How easy all this is lives in the scenario's rules, `[scenario.<id>.rules.gunnery]`: how near the
@@ -1787,6 +1839,74 @@ on_accept = { outfits = { sorrel_mantle = 1 } }   # lend the player a cloak for 
 offer = "Throw the switch that holds My Rock's shield up. {pay} cr."
 ```
 
+**Meet jobs** (`kind = "meet"`) send the player to find a named ship somewhere in a search area
+and hail it. `to` (systems) or `jumps` picks the system it's really in; `meet.search` (1 to 8) is
+how many systems the map circles, that one and the nearest others, so the player has to look.
+Found and hailed (H, with it targeted), it takes what the job carries (`cargo_name`,
+`tons`), or, with `pitches`, the comm offers what the player might say: a pitch that `wins` does
+the job, the rest get their `reply`. `patience` is how many hails the captain will answer (0:
+any number); one more, and they're `upset`: they jump out (`upset_does = "flee"`, the default)
+or open fire (`"attack"`), and the job fails. Blanks: `{target}` is the ship's name, `{search}`
+the circled systems ("Snuff, Nimbus or Sepia").
+
+```toml
+[mission.sorrel_convince]
+name = "Convince the {target}"
+kind = "meet"
+offered = "bar"
+to = ["sorrel_reach", "sorrel_far"]
+meet = { hulls = ["dray"], names = ["Plain Dealing"], captain = "Captain Merritt Fogg", search = 3, patience = 2, hello = "Say your piece, {pilot}.", pitches = [
+  { says = "It's the right thing to do.", reply = "Is it. Is it really." },
+  { says = "We'll pay your fuel.", reply = "...All of it? Well, then.", wins = true },
+], won = "Fine. You've a deal.", upset = "That's enough. I'm leaving.", upset_does = "flee" }
+pay = { base = 9000 }
+offer = "Find the {target}, somewhere in {search}, and talk them round. {pay} cr."
+```
+
+**Captains who board you.** A hail with an `offer` can have `boards`: turned down, its ship
+comes in and grapples alongside, and once held there for `time` seconds (2 to 30) its crew come
+aboard: they take `tithe` of the player's credits (0 to 0.5) and its `effects` happen. A bar on
+the screen shows how far they've got. Burning the engines, firing on them, landing or jumping
+gets the player away; they give up after a while.
+
+A hail's `declined_does` is what its ship does when the offer's turned down: `"attack"` (it and
+the ships it leads turn on the player) or `"flee"` (it jumps out). A hail that isn't `once` can
+come again on every arrival its `when` allows, so `when = "rank.my_sect >= 2 and not
+flag.my_turned"` with an offer whose task sets `my_turned` keeps asking until the player says yes.
+
+```toml
+[hail.sorrel_preacher]
+on = "arrive"
+systems = ["sorrel_reach"]
+chance = 0.4
+hull = "dray"
+text = "Will you hear the good word, {pilot}?"
+offer = "sorrel_listen"
+declined = "Then we'll come aboard and say it properly."
+boards = { time = 7.0, coming = "Hold still!", boarded = "There. Now you've heard it.", escaped = "Another day, {pilot}.", tithe = 0.04, effects = { ink = [0.1, 0.05, 0.2] } }
+```
+
+**Ink, and ships that weave.** Any effects can splash ink across the player's bow (`ink = [r, g,
+b]`) or wash it off (`wash_ink = true`). A hull's `look.ink` (`color`, `size`, `at`: how far back
+from the nose, 0 to 1) wears a splotch of its own. A hull's `weave` (degrees, up to 70) makes it
+fly in long curves instead of straight lines, the way a sect's ships might.
+
+**A place of worship in the bar's place.** A port with the `bar` service and a `worship` has a
+place of worship instead: the tab takes its `name`, there are no dice, its `heading` is over who's
+there, and one of its `litany` is read out each visit. Only crowds that name its government in
+`governments` come in (and they're found nowhere else), so give it a crowd of the faithful.
+
+```toml
+[body.sorrel_temple]
+# ...as any port, with "bar" in services
+worship = { name = "The Font", heading = "At the Font", about = "A round hall open to the sky.", litany = ["May your day be inky."] }
+
+[crowd.sorrel_faithful]
+governments = ["sorrel_sect"]
+about = ["novice", "pilgrim"]
+# ...as any crowd
+```
+
 **Giving outfits.** Any effects can fit outfits to the player's ship, or take them off:
 `outfits = { sorrel_mantle = 1 }` gives one, `-1` takes one back. A job whose `on_accept` gives
 outfits the ship hasn't the outfit space for can't be taken on.
@@ -1975,6 +2095,60 @@ target = { hull = "cudgel", faction = "ironwake", wing = ["cudgel"] }   # it bri
 
 The base game's companies are in `base/data/companies/`: the Sable Kestrels, Ironwake Company
 and Brood Nine.
+
+**What a faction's ships say.** A faction's `says` is what its ships answer when the player hails
+them and has nothing else to say (`{pilot}`, `{ship}`, `{system}`).
+
+**An emblem to earn.** A faction's `emblem` is a mark the player's ship can bear, painted across
+its back: `shape` (`squid`, `ring` or `star`), `color`, `size`. Any effects give it
+(`emblem = "<faction>"`, usually a rank's) or paint it over (`remove_emblem = true`). Ships whose
+role is in `shunned_by` (`trader`, `patrol`, `pirate`) keep clear of a ship bearing it, traders
+running for the jump once the player comes within `reach`; ships of the factions in `feared_by`
+jump out too; hailed, they say one of `shunned_says`.
+
+**Wars that break out.** A faction's `wars` are wars that start once a condition holds, and
+hold while it does: `wars = [{ with = "sorrel_schism", when = "done.sorrel_apostate" }]`. Their
+ships then fight on sight, as enemies' do.
+
+**Quarrels on an open channel.** A faction's `quarrels` with another are arguments the whole
+system hears: now and then (`chance` a minute, 0 to 1; only while `when` holds, and only with ships
+of both about), one of its `exchanges` is said line by line, a few seconds apart, as subtitles
+everyone sees. Each line is `by` `us` (a ship of this faction), `them` (a ship of the other) or
+`anyone` (a ship of neither, chiming in). The same two ships answer each other; if one leaves,
+the quarrel peters out.
+
+```toml
+[[faction.sorrel_sect.quarrels]]
+with = "sorrel_schism"
+chance = 0.3
+exchanges = [
+  [
+    { by = "us", says = "Eight arms. EIGHT." },
+    { by = "them", says = "Ten!" },
+    { by = "anyone", says = "Oh my gosh, you two need to stop." },
+  ],
+]
+```
+
+**Claiming worlds.** A faction's `claims` let the player bring worlds into it once `when` holds:
+the demand key on a port that keeps defenders (`dominion`) asks it to join (`demand`); it
+refuses (`refuse`); the next demand is a threat (`threat`) and its defenders lift off, as for
+tribute; beaten, one more demand and it joins (`joins`, then `effects`). From then on the
+faction runs its port (its heading, its jobs, its bar), and in its system the faction's
+populations in `traffic` make `share` (0 to 0.9) of the ships, the old government's that much
+fewer. `only` keeps it to some governments' ports. Conditions: `claimed` (ports claimed, for
+anyone) and `claimed.<faction>`.
+
+```toml
+[faction.sorrel_sect.claims]
+when = "story.sorrel_long_road"
+demand = "{port}, agree to {faction}."
+refuse = "We will not."
+threat = "Then your defenders can disagree first."
+joins = "{port} agrees to {faction}."
+traffic = { sorrel_faithful = 1.0 }
+share = 0.6
+```
 
 **Criminal records.** Every government (a faction that isn't `outlaw` or a `company`) keeps a
 record of the player's crimes against its ships, or against ships with no government in its
@@ -2359,6 +2533,19 @@ reach = 60.0
 color = [0.62, 0.26, 0.40]
 dark = true
 description = "A dark cloud that hides the stars behind it."
+```
+
+A nebula can be drawn as an arc instead (`arc`): a horseshoe round a centre on the map (`centre`,
+the middle of its systems if left out), `radius` across, its open side facing `open` (degrees
+clockwise from the top; 270 faces left), the gap `gap` degrees wide, `width` how thick.
+
+```toml
+[[galaxy.wren.nebulae]]
+name = "The Curl"
+systems = ["wren_three"]
+reach = 26.0
+color = [0.66, 0.42, 1.0]
+arc = { centre = [600.0, 110.0], radius = 58.0, open = 270.0, gap = 110.0 }
 ```
 
 **Sectors.** A galaxy's `sectors` are its named regions: a government's heartland, a frontier,
@@ -2941,11 +3128,85 @@ As with maps, use only pictures you have the right to share.
 `--check-data` says when a picture can't be found or read, is bigger than 8192 pixels on a side,
 or is placed or softened out of range.
 
+## Start screens
+
+As the game starts, a picture fills the window behind the logo and the loading bar, from its
+very first moment, and stays up on the title card until it fades into the main menu. Each start
+shows the next one in turn. The base game's are pictures from NASA's Roman Space Telescope with
+our own ships flying out of them. A plug-in can add its own to the turn, `[remove]` the game's,
+or, as a total conversion, bring only its own (with none, the logo stands on black).
+
+```toml
+[splash.thornwatch]
+file = "pictures/splash/thornwatch.jpg"
+logo = "left"
+at = [0.6, 0.5]
+caption = "The Thornwatch Reach · art by the Thornwatch team"
+order = 5
+```
+
+- **`file`**: a PNG or a JPEG from your plug-in's folder. It's drawn to cover the window, so
+  1920 × 1080 or bigger looks best (`--check-data` warns below 1280 × 720); a window of another
+  shape sees less of its sides, or of its top and bottom.
+- **`at`**: the point of the picture kept in view when the window's shape crops it, from 0 to 1
+  across and down. Keep what matters away from the edges.
+- **`logo`**: where the logo goes: `middle` (as with no picture), `left` (in the left third),
+  `top` (across the top) or `upper_left`. The game darkens the picture where the logo goes,
+  toward the corners and along the bottom for the loading bar, so leave those parts quiet and
+  put your subject where it stays bright.
+- **`caption`**: a line in small letters in the bottom right corner: whose picture it is.
+- **`order`**: where it comes in the turn (lowest first, then by id).
+
+The game reads only the one it shows, as it starts, so start screens cost nothing until then.
+Use only pictures you have the right to share. See the [reference](reference.md#splash).
+
+## Pictures in the outfitter and the shipyard
+
+The outfitter shows every outfit as a picture, and the shipyard every hull. The game draws them:
+a hull as it flies, with the outfits it comes with; an outfit as a thing you could pick up, built
+by the port's people from what it does (a gun, a beam's emitter, a missile rack, a tank, a shield,
+a reactor, a drive…), its trim saying what kind of thing it is. An outfit with pieces of its own
+(`look`) is drawn from them, even one that `attach`es `inside` and never shows on a ship; a
+fighter for a bay is drawn as its hull.
+
+A government's own outfits and ships stand on its backdrop: its `color`, darkening to the edges,
+with a pattern over it. An outfit is a government's when it's sold only at its ports
+(`sold_by`) or only to captains it trusts (`min_standing`, `min_rank`); a hull, when it's
+`built_for` it. Anything else stands on the shop's own.
+
+```toml
+[faction.thornwatch]
+# ...
+color = [0.55, 0.8, 0.4]
+backdrop = { pattern = "hexes", accent = [0.8, 1.0, 0.6], strength = 0.6 }
+
+[outfit.ice_cutter]
+# ...
+picture = { file = "pictures/ice_cutter.png" }
+
+[ship.thornwing]
+# ...
+picture = { file = "pictures/thornwing.jpg" }
+```
+
+- **`backdrop`**: `pattern` (`plain`, `rings`, `stripes`, `chevrons`, `grid`, `hexes`, `rays`,
+  `waves`, `facets`, `dots` or `bars`), `accent` (the pattern's colour; absent, the government's
+  own, lighter), `strength` (0 to 1) and `picture` (a picture in place of all of it). See the
+  [reference](reference.md#backdrop).
+- **`picture`**, on an outfit or a hull: your own picture in place of the one the game draws
+  (a PNG or a JPEG from your plug-in's folder). It covers the frame, about half again as wide as
+  it's high, cut to fit and never squeezed; a PNG can leave its background clear to stand over
+  the backdrop.
+
+Outfits and hulls a government sells only to captains it trusts aren't shown at all until the
+player has the standing or rank.
+
 ## Sharing a plug-in
 
-Zip the plug-in's folder. Players unzip it into their plug-ins folder. Say in `description`
+Zip the plug-in's folder (the folder itself, with its `mod.toml` inside). Players on a computer
+unzip it into their plug-ins folder; on an iPhone or iPad they open the zip in the game. Say in `description`
 which version of the game it was made for. Share it, and ask for help making one, on the
-[EV: Zenith Discord server](https://discord.gg/2QEsyj9SAu). Use only names, pictures and text you made or have
+[Hyperwake Discord server](https://discord.gg/2QEsyj9SAu). Use only names, pictures and text you made or have
 the right to share, and nothing from other games.
 
 The format may still change before version 1.0. Each release's notes say what changed, and

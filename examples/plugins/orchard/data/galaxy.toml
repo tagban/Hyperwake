@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json
 
 # The galaxy: one star map, the home one, where every system that names no galaxy belongs. A total
 # conversion needs one marked `home`, or its systems sit in a galaxy with no name.

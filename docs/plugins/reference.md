@@ -33,6 +33,7 @@ Unknown fields are errors, so a misspelt field never goes unnoticed.
 | crowd | `[crowd.<id>]` | [Crowd](#crowd) |
 | species | `[species.<id>]` | [Species](#species) |
 | theme | `[theme.<id>]` | [Theme](#theme) |
+| splash | `[splash.<id>]` | [Splash](#splash) |
 | arrival | `[arrival.<id>]` | [ArrivalEvent](#arrivalevent) |
 | code | `[code.<id>]` | [Code](#code) |
 | music | `[music.<id>]` | [Music](#music) |
@@ -51,6 +52,7 @@ Unknown fields are errors, so a misspelt field never goes unnoticed.
 | chase | `[chase.<id>]` | [Chase](#chase) |
 | pursuit | `[pursuit.<id>]` | [Pursuit](#pursuit) |
 | rival | `[rival.<id>]` | [Rival](#rival) |
+| lesson | `[lesson.<id>]` | [Lesson](#lesson) |
 
 ## Types
 
@@ -246,6 +248,7 @@ A galaxy: a star map of its own. Every system is in one (its `galaxy`, or the ho
 | `home` | true or false | optional | The home galaxy: where every system that names no galaxy belongs. One galaxy at most. |
 | `known` | true or false | optional | Known from the start, so the map offers it before anyone has been there or seen a wormhole that leads to it. |
 | `shape` | [GalaxyShape](#galaxyshape) | optional | How the map draws it, faintly, behind its systems. |
+| `arms` | whole number | default 2 | A spiral's arms, 2 to 6: past two, every other one is fainter, as the Milky Way's minor arms are beside its two great ones. |
 | `color` | [3 numbers] | default [0.55, 0.62, 0.85] | Its colour on the map, linear RGB. |
 | `description` | text | optional | What players read about it. |
 | `sectors` | list of [Sector](#sector) | optional | Its named regions (`[[galaxy.<id>.sectors]]`): the map shades each round its systems and names it, and a system's facts say which it's in. |
@@ -261,6 +264,8 @@ Where a galaxy lies on the map of all the galaxies you know, where each is drawn
 |---|---|---|---|
 | `at` | [2 numbers] | **required** | Where, `[across, down]`, in any units you like: the map fits them all in. |
 | `size` | number | default 1.0 | How big it's drawn against the others, from 0.25 to 3: 1 is the usual size. |
+| `tilt` | number | optional | How squarely it faces you, 0.2 (nearly edge on) to 1 (face on). Absent: leaned at random. |
+| `turn` | number | optional | How far it's turned, degrees. Absent: turned at random. |
 
 ### MapPicture
 
@@ -285,7 +290,20 @@ A nebula on a galaxy's map: a cloud round some of its systems, drawn whether or 
 | `reach` | number | default 60.0 | How far it reaches round each system, in the map's units. |
 | `color` | [3 numbers] | default [0.55, 0.62, 0.85] | Its colour on the map, linear RGB. |
 | `dark` | true or false | optional | A dark nebula, of dust that hides the stars behind it: drawn as a shadow with a faint edge of its colour, where a bright one glows. |
+| `arc` | [NebulaArc](#nebulaarc) | optional | Drawn as an arc round the middle of its systems (a horseshoe, a crescent), not a cloud round each. |
 | `description` | text | optional | What players read about it. |
+
+### NebulaArc
+
+A nebula's arc on the map: a band bent round a middle point, open on one side.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `centre` | [2 numbers] | optional | Its middle, in the map's units. Absent: the middle of its systems. |
+| `radius` | number | **required** | How far the band runs from the middle, in the map's units. |
+| `open` | number | default 180.0 | Which way its open side faces: degrees, 0 up the map, 90 to the right. |
+| `gap` | number | default 100.0 | How wide the opening is, in degrees (0 a full ring, 300 a short curve). |
+| `width` | number | default 1.0 | How thick the band is, as a share of `reach` (1, the default: as thick as the cloud round a system). |
 
 ### Sector
 
@@ -487,6 +505,7 @@ A world or star that isn't a plain ball: stretched (pulled toward something, or 
 | `broken` | number | optional | How much has been torn away, 0 to 1. |
 | `wound` | number | default 200.0 | Which way the wound faces, degrees on the map; it always leans toward the viewer. |
 | `core` | [3 numbers] | default [4.0, 1.1, 0.25] | The glow of the exposed insides, linear RGB (above 1 glows). |
+| `split` | number | optional | Broken clean in two: how far the halves have drifted apart, in the world's radii, 0 to 2. They part along `wound`, leaning toward the viewer, so the far half's broken face shows: its crust, its mantle churning, its core glowing `core`. Leave `broken` at 0 with it. |
 
 ### Sky
 
@@ -606,6 +625,30 @@ A record: `[body.<id>]`.
 | `shield` | [BodyShield](#bodyshield) | optional | A shield over the world or station (`[body.<id>.shield]`). Rocks near any other world swing round it and never strike it; a shielded one draws them in, and they burst against its shield. |
 | `dominion` | [Dominion](#dominion) | optional | Whether the port can be dominated, and how (`[body.<id>.dominion]`): absent, it can't. |
 | `habitats` | [Habitats](#habitats) | optional | Great white spheres set over the world's bare ground, where its people live and keep their air (`[body.<id>.habitats]`): for a world with no air of its own. |
+| `tail` | [Tail](#tail) | optional | A comet's tails, streaming away from the star, long as it nears the star and gone far out. Give the body a moving `orbit`, a small `size` and a dark, rocky surface. |
+| `worship` | [Worship](#worship) | optional | A place of worship in place of its bar (it needs the `bar` service): the tab and its heading take its name; the faithful are at prayer there (only crowds whose `governments` name the port's government), and those who offer work sit among them; there's no dice table, no rumours and no news. |
+
+### Tail
+
+A comet's tails: a straight, bluish one of gas, blown straight back from the star, and a broader, paler one of dust, curving back along the way the comet came; and the glowing haze round its head. They grow as it comes in toward the star and fade as it goes out.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `length` | number | **required** | How long the tails are at their longest, nearest the star, in the plane's units. |
+| `reach` | number | **required** | Out to how far from the star they show at all, in the plane's units. |
+| `gas` | [3 numbers] | default [0.55, 0.85, 1.6] | The gas tail's colour, linear RGB (above 1 glows). |
+| `dust` | [3 numbers] | default [1.5, 1.35, 1.05] | The dust tail's colour, and the haze round the head's. |
+
+### Worship
+
+A port's place of worship (a body's `worship`), in place of its bar.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `name` | text | **required** | Its name, on the tab and over it ("The Fount"). |
+| `heading` | text | default "At worship" | Over the faithful, as a bar's "Who's in" ("At prayer"). |
+| `about` | text | optional | What the place is, a line or two under its name. |
+| `litany` | list of text | optional | What's being read out as the player comes in: one picked each visit. |
 
 ### Habitats
 
@@ -620,6 +663,16 @@ Habitats over a world. Spheres of every size sit on the bare ground, joined by w
 | `links` | true or false | default true | Whether walkways join them. |
 | `capitol` | true or false | default true | Whether the greatest, crowned with a dome, stands where a landing touches down. |
 | `seed` | whole number | optional | Where they stand (absent: the world's own seed). |
+| `style` | [HabitatStyle](#habitatstyle) | optional | What they are: great white spheres, or glass domes over gardens, half sunk in the ground. |
+
+### HabitatStyle
+
+What a world's habitats are.
+
+One of:
+
+- `spheres` (the default): Great white spheres sitting on the ground, banded with lit windows.
+- `domes`: Glass domes over green gardens, half sunk in the ground, lit from inside.
 
 ### JumpTrail
 
@@ -1028,6 +1081,11 @@ One of:
 | `radius` | number | **required** | Distance from the star on the flight plane. |
 | `angle` | number | **required** | Degrees around the star, 0 = "up" on the map, clockwise. |
 | `z` | number | optional | Depth of the body's centre, by hand: positive is behind the flight plane. Absent: worked out from the body's `size` (see `View::world_radius`). Either way the body looks `size`. |
+| `eccentricity` | number | optional | How far the orbit is drawn out from a circle, 0 to 0.99: a comet's long, thin ellipse is about 0.97. With it, `radius` is half the ellipse's length (its semi-major axis) and `angle` is where the body comes nearest the star. It sweeps fastest there and dawdles far out, as anything on such an orbit does. |
+| `period` | number | optional | How long the body takes to go round once, in seconds of play. Absent or 0: it stays where it is. Only for bodies nobody lands on: a comet, a rogue moon. |
+| `phase` | number | optional | Where it is on its way round when a pilot first starts out, 0 to 1: 0 nearest the star, 0.5 farthest out. |
+| `retrograde` | true or false | optional | Goes round anticlockwise on the map (the other way from the way `angle` counts). |
+| `squeeze` | number | optional | How its distance from the star is drawn in, for a system whose worlds' distances are squeezed to fit (as Sol's are: a square root, 0.5): the body's true distance, in semi-major axes, is raised to this power before `radius` scales it. 1, or absent: the ellipse as it is. |
 
 ### Face
 
@@ -1125,6 +1183,7 @@ A record: `[ship.<id>]`.
 | `wake` | [Wake](#wake) | optional | A ribbon it leaves behind it wherever it flies, so many ship lengths long. |
 | `arrival` | [ArrivalSound](#arrivalsound) | optional | A sound heard as it comes into the system, from hyperspace, a wormhole or a gate, played for so long and then faded out. |
 | `no_answer` | text | optional | Hailed, nobody answers: the words shown instead, whole ("Nobody answers. Only static."; absent: its captain answers). |
+| `weave` | number | optional | Never flies straight: going about its business it swings from side to side as it goes, this far either way (degrees, 0 to 70). |
 | `no_follow` | text | optional | Its jump can't be followed (see `pursuit`): the words the ship's computer says when the player tries, whole ("Its trail scatters into nothing."; empty: "Its trail can't be followed."). Absent: it can be, where a pursuit allows. |
 | `climbs` | true or false | optional | Can climb off the flight plane toward the viewer, out of sight of the ships below, and come back down. |
 | `crew` | whole number | optional | How many crew it carries. A captain who boards it to take it over has to beat them, with their own ship's crew. Absent: one for each 12 of its mass, at least one. |
@@ -1132,6 +1191,7 @@ A record: `[ship.<id>]`.
 | `layer` | text | default "ship" | The depth layer it flies in, one of the scenario view's `layers` ("fighter", "ship", "capital" by default). |
 | `explosion` | text | optional | How it blows up (an explosion id). Absent: one sized to the hull. |
 | `look` | [ShipLook](#shiplook) | **required** |  |
+| `picture` | [ShopPicture](#shoppicture) | optional | Its picture in the shipyard, in place of the hull the game draws there (see `ShopPicture`). |
 | `model` | text | optional | A model file that replaces the generated look (a plug-in's own art). |
 | `sold_by` | list of text | optional | Sold only at the shipyards of these governments (faction ids), whoever lives there. Empty: the usual rule (see `independent`). |
 | `unsold` | true or false | optional | Never sold at a shipyard (a hull only the game's own ships fly). |
@@ -1162,6 +1222,17 @@ How the ship generator builds this hull.
 | `pieces` | list of [Piece](#piece) | optional | Pieces placed by hand, each a [Piece](#piece): hull sections, pods, wings, fins, engines, turrets, dishes, canopies, lamps and blocks, moved, sized, turned, mirrored and painted one by one (the builder's *Ships and stations* page places them). Drawn on top of what the generator builds, or alone with `generated = false`. |
 | `generated` | true or false | default true | Whether the generator builds the hull under its `pieces` (true, the default). False: only its pieces are drawn, so the ship is all your own; `seed`, `parts` and `patchwork` do nothing then, and outfits are drawn only at its `hardpoints`. |
 | `hardpoints` | list of [Hardpoint](#hardpoint) | optional | Where outfits attach, placed by hand, each taking one outfit (a mirrored pair, one between them), in turn: first outfits with a `look` of their own, each at the first free one of the kind it attaches; then what the hull's people draws: a gun or a beam at a `fixed` one, a turret at a `turret` one, a launcher at a `pylon` one. An outfit that finds none is drawn where the hull's people puts it, or, on a hull of `pieces` alone, not at all. Fixed guns fire from the `fixed` and `flush` ones in turn, turrets from the `turret` ones, missiles from the `pylon` ones. A hull drawn from a model file takes its empties named `fixed.…`, `turret.…`, `pylon.…` or `flush.…` as its hardpoints (two of a kind mirrored across its middle make a pair) unless it lists some here. |
+| `ink` | [Ink](#ink) | optional | A splotch of ink across the top of its bow, running back in drips: a mark of who it flies for. |
+
+### Ink
+
+A splotch of ink on a hull's bow (`look.ink`).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `color` | [3 numbers] | **required** | Its colour, linear RGB. |
+| `size` | number | default 0.6 | How big it is, as a share of the hull's width (0.1 to 1.5). |
+| `at` | number | default 0.22 | Where along the hull it's splashed: 0 at the nose, 1 at the tail. |
 
 ### Piece
 
@@ -1290,10 +1361,55 @@ A record: `[faction.<id>]`.
 | `ranks` | list of [Rank](#rank) | optional | Its ranks, lowest first: a career with it. The player holds a rank while its `standing` and `when` hold, and every rank below it; reaching one for the first time does its `effects`. Conditions read the ranks held as `rank.<faction>`; a hull or an outfit can want one (`min_rank`). |
 | `outlaw` | true or false | optional | Raiders, living outside the law. An outlaw faction keeps no criminal record, and downing or robbing its ships is no crime. A pilot sworn to one (`join`) is an outlaw (the condition `outlaw`), wanted and turned away by the governments at war with it (see `law`). |
 | `law` | [Law](#law) | optional | When this government turns on the player for their criminal record (`record.<faction>`): its warships hunting them, its ports turning them away. Absent, or for what it leaves out: the scenario's `rules.law`. Outlaw factions and companies keep no record. |
+| `forbids` | [Forbids](#forbids) | optional | Outfits it outlaws in its space (cloaking devices, or any by id): its warships find them aboard, switched on or off, and its ports won't let a ship carrying one land, unless the pilot stands high with it. |
+| `says` | list of text | optional | What its ships' captains say when the player hails them (one picked each time), in place of the everyday lines; a named ship's own `says` come first. `{pilot}`, `{ship}` (the player's), `{system}`. |
+| `wars` | list of [War](#war) | optional | Wars that break out once something comes to pass: at war with each `with` while its `when` holds, just as with an `enemies` entry. |
+| `emblem` | [Emblem](#emblem) | optional | A mark its own may bear on their ships, given by `effects.emblem`: painted across the hull's back, and shunned by some. |
+| `quarrels` | list of [Quarrel](#quarrel) | optional | Quarrels it has with another faction over an open channel, heard by everyone in the system: now and then, while ships of both are about, one of the `exchanges` is said line by line, and the ships round them may chime in. |
+| `claims` | [Claims](#claims) | optional | Ports the player may claim for it, once `when` holds: a demand ({key:demand}) on a port that can be dominated asks it to join this faction in place of paying tribute. It refuses; demand again to threaten it, and it launches its defenders as for tribute; beat them and demand once more, and it joins: from then on this faction runs its port, and its ships fly in the system in place of the old government's. |
 | `deeds` | [Deeds](#deeds) | optional | What raises (or lowers) the player's standing with it besides jobs: the ships they down and the ships they plunder. |
 | `crews` | [Crews](#crews) | optional | Ships the player has taken by boarding can be sent off as crews of their own, raiding in the player's name for this faction, and paying them a cut. |
 | `wary` | [Wary](#wary) | optional | Wary of strangers (see `Wary`): at every port it runs, and for its warships in every system it runs. |
+| `backdrop` | [Backdrop](#backdrop) | optional | What stands behind the pictures of its own outfits and ships in the outfitter and the shipyard (see `Backdrop`): its colours and pattern. Absent: a plain wash of its `color`. |
 | `description` | text | optional | What players read about it. |
+
+### Backdrop
+
+What stands behind a government's own outfits and ships in the outfitter and the shipyard (`faction.backdrop`): a wash of its `color`, darkening to the edges, with a pattern over it in a second colour; or a picture of its own. An outfit is a government's when it's sold only at its ports (`sold_by`) or only to captains it trusts (`min_standing`, `min_rank`); a hull, when it's built for it (`built_for`).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `pattern` | [Pattern](#pattern) | optional | The pattern over the wash: `plain`, `rings`, `stripes`, `chevrons`, `grid`, `hexes`, `rays`, `waves`, `facets`, `dots` or `bars`. |
+| `accent` | [3 numbers] | optional | The pattern's colour, each channel 0 to 1. Absent: the government's `color`, lighter. |
+| `strength` | number | default 0.5 | How strongly the pattern shows, 0 to 1. |
+| `picture` | [ShopPicture](#shoppicture) | optional | A picture drawn instead of the wash and the pattern (see `ShopPicture`). |
+
+### Pattern
+
+A backdrop's pattern (`Backdrop.pattern`).
+
+One of:
+
+- `plain` (the default): The wash alone.
+- `rings`: Rings round the middle.
+- `stripes`: Slanting stripes.
+- `chevrons`: Chevrons pointing up.
+- `grid`: A square grid.
+- `hexes`: A honeycomb.
+- `rays`: Rays from below the middle.
+- `waves`: Rolling waves.
+- `facets`: Crystal facets.
+- `dots`: Rows of dots.
+- `bars`: Upright bars.
+- `squid`: A squid, its arms curling (an emblem).
+
+### ShopPicture
+
+A picture in the outfitter or the shipyard (an outfit's or a hull's `picture`, a backdrop's): a PNG or a JPEG from the plug-in's own folder, drawn in place of what the game would draw.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `file` | text | **required** | The file: `pictures/cutter.png`. Files are looked for from the top plug-in down. At most 8192 pixels on a side. A picture about half again as wide as it's high fits best; the part outside the frame is cut off, never squeezed. A PNG may leave its background clear, to stand over the backdrop. |
 
 ### Law
 
@@ -1306,6 +1422,21 @@ When a government turns on the player for their criminal record (`faction.law`, 
 | `outlaws` | true or false | optional | Whether it wants and turns away a pilot sworn to an outlaw faction it's at war with. |
 | `bans` | condition | optional | Its ports also turn the player away while this holds. |
 | `refused` | text | optional | What its ports say as they turn the player away ({port}: the port's name). Absent: plain words. |
+
+### Forbids
+
+Outfits a government outlaws (`faction.forbids`). In its systems its warships scan every ship that comes within `scan`: one carrying what it forbids is told to leave, and after `grace` seconds they fire on it; each find goes on the pilot's record. Its ports won't let it land. A cloak doesn't hide a ship from a government that forbids cloaks once its warships are within `scan`.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `cloaks` | true or false | optional | Every cloaking device (an outfit with a `cloak`). |
+| `outfits` | list of text | optional | Other outfits, by id. |
+| `trusted` | number | optional | At this standing with it or above, it looks the other way. Absent: never. |
+| `scan` | number | default 900.0 | How close its warships must come to find it, in world units (100 to 5000). |
+| `grace` | number | default 30.0 | Seconds they give the pilot to leave the system before they open fire (0 to 120). |
+| `record` | number | default 3.0 | What each find puts on the pilot's record with it. |
+| `found` | text | optional | What its warships say when they find it ({outfit}: the outfit's name). Absent: plain words. |
+| `refused` | text | optional | What its ports say as they turn the ship away ({outfit}, {port}). Absent: plain words. |
 
 ### LawRules
 
@@ -1424,6 +1555,15 @@ A record: `[weapon.<id>]`.
 | `sound` | text | optional | What it sounds like when it fires (a sound id). |
 | `description` | text | optional | What players read about it. |
 
+### RadarSense
+
+What a radar outfit lets the radar tell apart. A ship's radar alone shows every other ship as the same plain blip (its own escorts and fighters apart); fitted together, outfits add up.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `attitude` | true or false | optional | Reads other ships' transponders: each blip in the colour of how its ship regards you (friendly, neutral, hostile, disabled), and creatures told from ships. |
+| `mass` | true or false | optional | Sounds other ships' mass: each blip drawn as big as its ship. |
+
 ### Cloak
 
 A cloaking device (an outfit's `cloak`): while it's on, other ships can't see the ship unless they come within `reveal` of it. It drains energy, the shields don't recharge, and firing, being hit or running out of energy drops it.
@@ -1434,6 +1574,7 @@ A cloaking device (an outfit's `cloak`): while it's on, other ships can't see th
 | `reveal` | number | default 300.0 | How close another ship must come to see the ship anyway, in world units (50 to 2000). |
 | `fade` | number | default 1.2 | Seconds the ship takes to fade out of sight, and back (0.2 to 5). |
 | `rest` | number | default 4.0 | Seconds after it drops before it can be switched on again (0 to 30). |
+| `color` | [3 numbers] | default [0.55, 0.75, 1.0] | The colour the pilot's whole view takes while it's on, as seen through its field (each channel 0 to 1). Each maker's has its own. |
 
 ### Outfit
 
@@ -1450,7 +1591,8 @@ Equipment for a ship. Numbers add to the hull's for each one fitted.
 | `tech` | whole number | optional | Tech level. A port sells outfits and ships up to its own tech level. |
 | `weapon` | text | optional | The weapon it fits (a weapon id). |
 | `part` | text | optional | A visible part it adds to the hull, drawn in the style of the ship's people: "gun", "beam", "turret", "launcher", "scoop", "armor", "repair", "shield", "cargo" or "tank". A `look` of its own is drawn instead. |
-| `look` | [FittingLook](#fittinglook) | optional | How it's drawn on a ship, its own way: pieces of its own, and how it attaches (which says where it goes on each hull). Without one (or with no pieces), `part` draws it. |
+| `look` | [FittingLook](#fittinglook) | optional | How it's drawn on a ship, its own way: pieces of its own, and how it attaches (which says where it goes on each hull). Without one (or with no pieces), `part` draws it. Its pieces are its picture in the outfitter too, even with `attach = "inside"`. |
+| `picture` | [ShopPicture](#shoppicture) | optional | Its picture in the outfitter, in place of the one the game draws (see `ShopPicture`). Without one, the outfitter draws it from its `look`, else as what it does (a gun, a tank, a shield…), built by the port's people. |
 | `shields` | number | optional |  |
 | `hull` | number | optional |  |
 | `energy` | number | optional |  |
@@ -1468,6 +1610,7 @@ Equipment for a ship. Numbers add to the hull's for each one fitted.
 | `hardened` | true or false | optional | Hardens the ship's computers against a flare star's pulse (see `Flare`): a ship with it flies on while everything round it goes dark. |
 | `jammer` | number | optional | A homing jammer: the share of the homing weapons (missiles and torpedoes) fired at the ship that it turns aside, each rolled once as it's fired; a jammed one loses its target a moment later and flies on wild. Several jammers add up (each turning aside a share of what the others let by), to at most `rules.gunnery.jam_most`. |
 | `jump_trail` | [JumpTrail](#jumptrail) | optional | Gives the ship a trail as it jumps out (and its burn), over the hull's own. |
+| `radar` | [RadarSense](#radarsense) | optional | What the ship's radar tells apart (see `RadarSense`). Without, every other ship is the same plain blip. |
 | `max` | whole number | optional | The most one ship can carry. Absent: as many as fit. |
 | `sold_by` | list of text | optional | Sold only at the ports of these governments (faction ids). Empty: at any outfitter with the tech. |
 | `sold_at` | list of text | optional | Sold only at these ports (body ids), whatever their tech. Empty: wherever else it's sold. |
@@ -1519,6 +1662,86 @@ A fluid sprayed out of a blast (`explosion.spray`): water from a flooded hull, f
 | `linger` | number | default 6.0 | Seconds it lasts as it spreads out (0.5 to 30). |
 | `mist` | number | default 0.6 | How thick the clouds of fine spray round the blast are, 0 (none) to 1. |
 | `freezes` | true or false | optional | It freezes as it spreads into the vacuum: the drops turn to ice crystals, glittering in the starlight, as water does in space. |
+
+### Claims
+
+Claiming ports for a faction (a faction's `claims`).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `when` | condition | **required** | While this holds (a condition: a storyline reached, a rank). |
+| `demand` | text | **required** | What the player demands (`{port}`: its name, `{faction}`: this faction's). |
+| `refuse` | text | **required** | What the port answers, refusing. |
+| `threat` | text | **required** | What the player threatens, demanding again; its defenders lift off. |
+| `joins` | text | **required** | What's said as it joins. |
+| `effects` | [Effects](#effects) | optional | What each claim does. |
+| `traffic` | table: name → number | optional | The populations its ships are drawn from in a system where it has claimed a port (ids, with weights against each other). |
+| `share` | number | default 0.6 | How much of such a system's traffic they make, 0 to 0.9; the old government's ships fly there that much less. |
+| `only` | list of text | optional | Only ports of these governments (empty: any not its own). |
+
+### War
+
+A war that breaks out once something comes to pass (a faction's `wars`).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `with` | text | **required** | The faction it's at war with. |
+| `when` | condition | **required** | While this holds (a condition). |
+
+### Emblem
+
+A mark a faction's own bear on their ships (a faction's `emblem`).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `name` | text | **required** | What it's called ("the Coiled Sign"). |
+| `shape` | [EmblemShape](#emblemshape) | optional | What it's drawn as. |
+| `color` | [3 numbers] | **required** | Its colour, linear RGB. |
+| `size` | number | default 0.7 | How big, as a share of the hull's width (0.2 to 1.5). |
+| `shunned_by` | list of [Role](#role) | optional | Ships of these roles (not the faction's own) keep clear of a ship bearing it and leave the system ("trader", "patrol", "pirate"). |
+| `feared_by` | list of text | optional | So do every ship of these factions. |
+| `reach` | number | default 1400.0 | How near they'll let it come, in the plane's units. |
+| `shunned_says` | list of text | optional | What a captain who shuns it says, hailed (one picked each time). |
+
+### EmblemShape
+
+What an emblem is drawn as.
+
+One of:
+
+- `squid` (the default): A squid, its arms curling back.
+- `ring`: A ring.
+- `star`: A star of six points.
+
+### Quarrel
+
+A quarrel over an open channel (a faction's `quarrels`).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `with` | text | **required** | The faction it quarrels with. |
+| `when` | condition | optional | Only while this holds. Absent: always. |
+| `chance` | number | default 0.25 | The chance each minute it flares up while ships of both are in the system with the player (0 to 1). |
+| `exchanges` | list of list of [ChannelLine](#channelline) | **required** | What's said: one exchange picked each time, its lines said one after another. |
+
+### ChannelLine
+
+One line of a quarrel.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `by` | [ChannelSpeaker](#channelspeaker) | **required** | Who says it: "us" (a ship of the faction quarrelling), "them" (one of the faction it quarrels with) or "anyone" (another ship about, of neither). |
+| `says` | text | **required** |  |
+
+### ChannelSpeaker
+
+Who says a line of a quarrel.
+
+One of:
+
+- `us`
+- `them`
+- `anyone`
 
 ### Role
 
@@ -1710,6 +1933,7 @@ How well ships shoot, and what turns shots and homing weapons aside. Bolts and b
 | `jam_most` | number | optional | The most of the homing weapons fired at one ship its jammers can turn aside, all together (an outfit's `jammer`). |
 | `muddle` | number | optional | A homing weapon flying among rocks or junk loses its target now and then: this likely, each second, for each piece within `muddle_reach` of it. Then it flies on wild, often into a rock. |
 | `muddle_reach` | number | optional |  |
+| `pass_speed` | number | optional | How fast, at most, a ship with fixed guns sweeps past the ship it's fighting, in units a second. Closing in, it turns and burns against its speed in time to make its pass no faster than this, and it breaks away no faster than half again this; from far off it still comes in flat out. 0: no limit (flat out all the way, as before). |
 
 ### Raiders
 
@@ -1779,6 +2003,7 @@ The camera and the depth layers. Depths follow the data convention: negative is 
 | `background` | [2 numbers] | default [40.0, 1900.0] | The deep-dust layer behind the plane: [near, far]. |
 | `layers` | table: name → number | default [("fighter".to_string(), 16.0), ("ship".to_string(), 0.0), ("capital".to_string(), -34.0)].into_iter().collect() | The ship layers: name → depth. Each hull flies in one (its `layer`); capital ships ride nearer the viewer than freighters, fighters a little farther off. |
 | `approach_fill` | number | default 0.62 | Coming in to land, the view closes in on the world until it fills this much of the screen's height (its diameter), so small worlds grow and giant ones draw back. 0: off. |
+| `fight_widen` | number | default 1.3 | While ships have you targeted, the view draws back so the nearest two stay in sight, by at most this much. It eases back once they're gone. 1 or less: off. |
 | `world_radius` | number | default 400.0 | The true radius every world shares. A world that should look smaller than this sits farther back, so it drifts by more slowly as you fly (parallax) and its landing dive is longer. Worlds that look very big are made bigger instead, to stay behind the plane. |
 | `station_radius` | number | default 120.0 | The true radius every station shares, as `world_radius` is for worlds: smaller, so a station sits nearer the plane than a world that looks as big, and drifts by faster. |
 | `light_lean` | number | default 0.15 | Light falls on each world from its star's side, leaning this much toward the viewer (0: lit from the side, half dark; 1: mostly full; negative: crescents). |
@@ -1830,6 +2055,7 @@ One of:
 - `shakedown`: Shake a port down (`to`, a port with a `dominion`): demand tribute there (Y) and it sends up one wave of its defenders; beat them, demand again, and it pays (`pay`) and the job's done. The port isn't taken, and it doesn't have to fear the player first.
 - `guard`: Guard a ship (`guard`) where it waits in another system (`to`, systems, or `jumps` away): raiders come for it in waves once the player is there. Done, and paid on the spot, when the last wave is beaten; failed if it's destroyed, or if the player leaves it once the fighting has started.
 - `task`: Done the moment its `goal` holds (a condition: a flag a switch sets, kills, anything), and paid on the spot. Its `to` (bodies or systems) is only where the map points.
+- `meet`: Find a ship (`meet`) somewhere in a search area of a few systems, which the map circles, and hail it ({key:hail}): done once it's won over by the right words (`meet.pitches`), or, with none, as soon as it's hailed and takes what the job carries (`cargo`). Paid on the spot.
 
 ### Offered
 
@@ -1872,6 +2098,7 @@ A record: `[mission.<id>]`.
 | `escort` | [EscortShip](#escortship) | optional | The ship to see safely there (escort). |
 | `ambush` | [Ambush](#ambush) | optional | Raiders who come for the ship you're escorting, on the way. |
 | `guard` | [GuardShip](#guardship) | optional | The ship to guard, and who comes for it (guard). |
+| `meet` | [MeetShip](#meetship) | optional | The ship to find and hail, and what wins it over (meet). |
 | `goal` | condition | optional | What has to hold for the job to be done (task): a condition, checked as the game goes. |
 | `on_accept` | [Effects](#effects) | optional | What happens when the player takes it on (a hail of advice, a flag). |
 | `on_done` | [Effects](#effects) | optional |  |
@@ -1907,6 +2134,43 @@ What a mission pays: all of these added up, rounded to 50.
 | `wing` | list of text | optional | Its wing: ships that fly escort with it (hull ids), for the same faction. The job is done once the quarry itself is down; the wing fights on. |
 | `role` | [Role](#role) | optional | What it's out here doing (absent: raiding, `pirate`). A `trader` to plunder goes about its business and runs from a fight. |
 | `board` | true or false | optional | Done when the player boards it and plunders its hold (disable it first), not when it's downed: a raider's job. |
+
+### MeetShip
+
+The ship a meet mission is to find and hail, where it might be, and what wins it over.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `hulls` | list of text | **required** | Its hull: one of these, picked when the job is offered. |
+| `faction` | text | optional | Who it flies for (a faction). Absent: nobody's. |
+| `names` | list of text | optional | One is picked as the ship's name (`{target}` in the job's words). Absent: the ship names the game gives. |
+| `captain` | text | optional | Its captain's name, for the comm. Absent: someone made up. |
+| `search` | whole number | default 3 | How many systems the search area spans, 1 to 8: the ship's own and the nearest others to it. The map circles them all, and the ship is in only one. 1: the map points at it. |
+| `hello` | text | **required** | What its captain says when hailed, before anything else (`{pilot}`, `{ship}`, `{target}`). |
+| `pitches` | list of [Pitch](#pitch) | optional | What the player may say: each a choice on the comm, with its answer. A pitch that `wins` does the job. None: hailing it is enough (it takes what the job carries). |
+| `won` | text | **required** | What its captain says once won over, or handed what the job carries. |
+| `patience` | whole number | optional | How many hails it answers before it's had enough: the next one upsets it, and the job fails. 0, the default: it never tires of the player. |
+| `upset` | text | optional | What its captain says when upset. |
+| `upset_does` | [Upset](#upset) | optional | What it does when upset: "flee" (the default: it jumps out) or "attack". |
+
+### Pitch
+
+Something the player may say to a ship they've found, and what it answers.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `says` | text | **required** | What the player says (a button on the comm). |
+| `reply` | text | **required** | What the captain answers. For one that `wins`, said before the mission's `won`. |
+| `wins` | true or false | optional | Whether it wins them over. |
+
+### Upset
+
+What an upset ship does.
+
+One of:
+
+- `flee` (the default): It jumps out, and the job fails.
+- `attack`: It turns on the player, and the job fails.
 
 ### EscortShip
 
@@ -1970,6 +2234,10 @@ What happens when a mission is done (or failed).
 | `hail` | text | optional | A hail to send the player (a `hail` id): it comes in once they're next flying. |
 | `credits` | whole number | optional | Credits paid to the player, on top of any pay (negative: taken from them, never past what they have). |
 | `jam` | [Jam](#jam) | optional | Jams the player's radar for a while: it's covered over, and shows nothing until it clears. |
+| `ink` | [3 numbers] | optional | Splashes ink across the player's ship's bow, of this colour (linear RGB), as a hull's `look.ink` is: it stays through repaints, and through changing ships. |
+| `wash_ink` | true or false | optional | Washes the ink off the player's ship. |
+| `emblem` | text | optional | The player's ship bears this faction's `emblem` from now on (a faction id). |
+| `remove_emblem` | true or false | optional | The player's ship's emblem is painted over. |
 | `chart` | list of text | optional | Systems put on the player's star map, named, with their lanes, as if they'd been told the way (system ids). A `hidden` system shows only once it's charted. |
 | `chart_within` | whole number | optional | Charts every system within this many jumps of the one the player is in (1 to 20), as `chart` does: counted along lanes, as jobs count them, so never through a wormhole into another galaxy, and never to (or through) a `hidden` system nobody has charted. A star map bought at a port is this (`outfit.on_buy`). |
 | `story` | list of text | optional | Storylines that begin (`storyline` ids): their first arc's missions may be offered. |
@@ -2114,6 +2382,7 @@ The ordinary people in bars: names and talk to make them up from.
 | `weight` | number | default 1.0 | How often they turn up, against the other crowds. |
 | `hire` | [Hire](#hire) | optional | Some of them fly for hire (its `chance` says how many), with ships drawn from its `ships`. |
 | `galaxies` | list of text | optional | The galaxies whose bars they drink in (galaxy ids). Empty: every galaxy's. A people far from home stays where it lives. |
+| `governments` | list of text | optional | Only at these governments' ports (government ids), and there at a place of worship (a body's `worship`) too. Empty: in any bar, but never at a place of worship. |
 
 ### Species
 
@@ -2130,6 +2399,31 @@ A record: `[species.<id>]`.
 | `standing` | table: name → number | optional | How a captain of this people starts with each government: added to the faction's own starting standing. |
 | `order` | whole number | optional | Where they come in the list when the player picks (lowest first; then by id). |
 | `drawn_as` | text | optional | Which of the game's own ways of drawing a people this one is drawn in: its captains' faces, and the ships and stations it builds (a hull whose `look.style` names this species, a station it built). One of "human", "ossuin", "kethra", "vey", "orrun", "aumari", "aura". Absent: the species' own id, if it's one of those; else human. For a total conversion's own peoples, which the game has never seen. |
+
+### Splash
+
+A record: `[splash.<id>]`.
+
+A start screen: a picture filling the window behind the logo and the loading bar while the game starts, from its very first moment. Each start shows the next one, in turn (by `order`, then by id), so a plug-in's own join the turn; a total conversion shows only its own, and with none, the logo stands on black. Leave room where the logo goes (`logo`) and along the bottom for the bar, darkened enough for them to read against.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `file` | text | **required** | The picture, a PNG or a JPEG from the plug-in's own folder: `pictures/splash/dawn.jpg`. Files are looked for from the top plug-in down. At most 8192 pixels on a side; it's drawn to cover the window, so 1920 by 1080 or so is plenty, and a window of another shape sees less of its sides or of its top and bottom. |
+| `at` | [2 numbers] | default [0.5, 0.5] | Which point of the picture is kept in view when the window's shape crops it, `[across, down]` from 0 to 1: `[0.5, 0.5]` its middle. |
+| `logo` | [LogoPlace](#logoplace) | optional | Where the logo goes on it. |
+| `caption` | text | optional | A line in small letters in the bottom right corner: whose picture it is, say. |
+| `order` | whole number | optional | Where it comes in the turn (lowest first; then by id). |
+
+### LogoPlace
+
+Where the logo goes on a start screen.
+
+One of:
+
+- `middle` (the default): In the middle, as with no picture.
+- `left`: In the left third, down the middle.
+- `top`: Across the top, centred.
+- `upper_left`: In the upper left.
 
 ### Theme
 
@@ -2229,10 +2523,26 @@ A message from another ship's captain, shown in flight with who sent it and from
 | `offer` | text | optional | A job the captain offers (a mission id), shown under what they say with a way to take it or turn it down. It stands until the player answers. Cargo or passengers come across as their ship docks with the player's (in flight), or by hand on the pad (in port). The mission's own `offer` text is the offer; it needs `offered = "hail"` unless it's offered elsewhere too. |
 | `full` | text | optional | What the captain says when the player's hold or berths are too full to take the offer: `{tons}` (what it needs), `{free}` (what's free). The offer still stands. |
 | `declined` | text | optional | What the captain says when the player turns the offer down. |
+| `boards` | [Boarding](#boarding) | optional | Turned down, their ship tries to board the player's: it comes in to dock and, held alongside long enough, its crew come aboard. Flying off, firing on it, landing or jumping gets the player away. |
+| `declined_does` | [Upset](#upset) | optional | Turned down, their ship does this: `"attack"` (it turns on the player, and its pack with it) or `"flee"` (it jumps out). Absent: it goes on its way. |
+| `warns` | text | optional | What the captain says the first time the player's guns hit their ship (it's easily done: a ship that comes alongside is the player's target). They hold their fire, and fight back only if they're hit again a few seconds after the warning. Same blanks as `text`. Absent: their ship fights back at once, as any other would. |
 | `sells` | text | optional | An outfit the captain will fit there and then (an outfit id), for `sell_price`: their ship docks, their crew fit it, and it's the player's. |
 | `sell_price` | whole number | optional | What they ask for `sells`, fitted, in credits. |
 | `mend_price` | whole number | optional | What the captain asks to get a ship a flare's pulse has knocked out going again now, instead of waiting for its own computers to reboot. Absent: they don't offer. |
 | `done` | text | optional | What the captain says once the work is done. |
+
+### Boarding
+
+A ship that tries to board the player's (a hail's `boards`, when its offer is turned down).
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `time` | number | default 8.0 | Seconds it must be held alongside for its crew to come aboard (2 to 30). |
+| `coming` | text | optional | What its captain says as it comes in (`{pilot}`, `{ship}`). |
+| `boarded` | text | optional | What its captain says once their crew are aboard. |
+| `escaped` | text | optional | What its captain says when the player gets away. |
+| `tithe` | number | optional | The share of the player's credits they take once aboard, 0 to 0.5. |
+| `effects` | [Effects](#effects) | optional | What their coming aboard changes. |
 
 ### Preset
 
@@ -2381,3 +2691,76 @@ Someone speaking in a scene: a person from the bars, or anyone named here.
 | `people` | text | optional | Who they are (a species id), for their face. Absent: the person's, else the people who run the port. |
 | `look` | [3 numbers] | optional | The colour of the comm screen behind their face. |
 | `says` | text | **required** | What they say. |
+
+### Lesson
+
+A record: `[lesson.<id>]`.
+
+A lesson in the controls: a practice ground of its own where nothing is at stake, and steps shown one at a time over the game, each with a pointer to what it's about, ticked off as the player does it. The main menu offers a lesson to players who play the way it `teaches`. A lesson is never saved: it ends as the last step is done (or when the player leaves it), and the player begins their own story, practises again or goes back to the menu.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `name` | text | **required** | What the main menu's button says ("Practice the touch controls"). |
+| `about` | text | optional | A line under the button: what it is and how long it takes. |
+| `teaches` | [Teaches](#teaches) | optional | The way of playing it teaches: offered only to players who play that way. |
+| `scenario` | text | optional | The scenario whose rules and view it's played under (absent: the game's first). |
+| `start` | [Start](#start) | **required** | Where it starts, as a scenario's start: the system (a practice ground of its own is best: `hidden`, with its lanes listed on its own side only, so no one else's map shows it), the ship and where it is. Missions, the past and the backstory are left out of a lesson. |
+| `ships` | list of [LessonShip](#lessonship) | optional | Ships put there for practice. |
+| `steps` | list of [LessonStep](#lessonstep) | **required** | The steps, in order. |
+| `done` | text | optional | What's said once every step is done. |
+
+### Teaches
+
+The way of playing a lesson teaches.
+
+One of:
+
+- `touch` (the default): Fingers on a touch screen.
+- `keyboard`: A keyboard and mouse.
+- `controller`: A controller.
+
+### LessonShip
+
+A ship put on a lesson's practice ground.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `hull` | text | **required** | Its hull (a ship id). |
+| `name` | text | optional | What it's called (absent: the hull's name). |
+| `at` | [2 numbers] | **required** | Where it is on the plane. |
+| `heading` | number | optional | Which way it faces, in degrees clockwise from up. |
+| `wear` | number | optional | How worn it looks, from 0 to 1. |
+| `dummy` | true or false | optional | A practice target: it carries no guns, never runs or leaves, and can be knocked out but never destroyed. |
+
+### LessonStep
+
+One step of a lesson.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `title` | text | **required** | A word or two at the top of the step ("Fly", "Fire"). |
+| `say` | text | **required** | What to do, in a sentence or two. `{key:<act>}` names a control as it's bound now. |
+| `goal` | [LessonGoal](#lessongoal) | **required** | What has to happen for the step to be done. |
+| `point` | list of text | optional | Where the step points. Ships and worlds are all marked in flight: `ship:<n>` (the lesson's nth ship, from 1) and `body:<id>` are ringed in the view, or pointed to by an arrow at its edge, with their names. Of the rest, the first that's on the screen shows: a gesture acted out by ghost fingers, `drag` (a finger dragged out from your ship), `fire` (a second finger held while one steers, toward the step's ship), `pinch` (two fingers spreading) and `you` (your ship); or a finger tapping something: the touch console's `console:menu`, `console:map`, `console:yours`, `console:radar`, `console:world`, `console:ship`, `console:course`, `console:log`, `console:fire`, `console:secondary` and `console:secondary_pick`; an entry in a console menu, `item:<id>` (`land`, `board`, `take`, `hail`, `next`, `jump`, `map`); on the star map, `map:<system id>` and `map:close`; in port, `port:takeoff`. A word after `@` is shown beside it (`body:hasp@no landing`); `@hold` shows a finger held down rather than a tap. |
+| `ship` | whole number | optional | The lesson's ship a step about a ship means, from 1 (absent: the first). |
+
+### LessonGoal
+
+What a lesson's step waits for.
+
+One of:
+
+- `read`: Nothing: the player reads it and taps Next.
+- `fly`: Fly a little way.
+- `stop`: Come to a stop.
+- `zoom`: Zoom the view in or out.
+- `target_ship`: Target the step's ship.
+- `hit`: Hit it.
+- `disable`: Knock it out.
+- `board`: Board it.
+- `target_world`: Target a world (or station) with a port.
+- `land`: Land.
+- `take_off`: Take off again.
+- `map`: Open the star map.
+- `course`: Set a course for a jump.
+- `jump`: Jump out: the lesson ends as the ship goes.

@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json
 
 # New records. Each is a table named `[<kind>.<id>]`; the id is how other records refer to it.
 # Ids are lowercase, with underscores, and must not clash with another plug-in's (prefix them

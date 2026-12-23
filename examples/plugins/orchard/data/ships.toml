@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/tagban/EV-Zenith/main/docs/plugins/schema.json
+#:schema https://raw.githubusercontent.com/tagban/Hyperwake/main/docs/plugins/schema.json
 
 # The Orchard's ships. Each hull's `look.style` names the people who built it (here the growers,
 # who are drawn as the species record's `drawn_as` says). A shipyard sells a people's hulls where

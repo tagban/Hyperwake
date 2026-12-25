@@ -50,8 +50,9 @@ keys.
 - **Make ports pay you tribute**: beat their defenders, wave after wave, and they pay you every
   day you're away. Demand it too soon and they arrest you instead.
 - **No two ships alike**: independents paint and patch their own, and their bulk freighters
-  collect graffiti, while a government's fly in its colours with hull numbers. Every captain
-  you talk to has a face, each people's its own.
+  collect graffiti, while a government's fly in its colours with hull numbers. Now and then
+  somebody tags *your* ship at port, until a spray shop paints over it. Every captain you talk
+  to has a face, each people's its own.
 - **Fights that carry on into hyperspace**: raiders follow a pilot with a name into the jump,
   and you can follow a fleeing ship down its own.
 - **Careers**: rise through a government's ranks, swear an oath to one side for good, or fly for
@@ -99,6 +100,8 @@ keys.
   and place their hardpoints, and save it all as a plug-in.
 
 ![Independent bulk freighters, sprayed with graffiti](docs/shots/126-graffiti-freighters.jpg)
+
+![Tagged at port: the spray shop can paint over it](docs/shots/130-tagged-at-port.jpg)
 
 ![Captains of the nine peoples](docs/shots/128-captains.jpg)
 
@@ -191,9 +194,10 @@ game, change it, or replace it altogether, and they always beat the built-in con
 
 Press F2 in the game to build systems and worlds and save them as a plug-in. Editors that read a
 schema for TOML (VS Code's Even Better TOML, Zed, Neovim, Helix) check plug-in files as you
-type: see *Checked as you type* in the guide. The guide is for 0.6.1: a hull's paint scheme and
-marks (`look.livery`, `look.marks`), a faction's `livery`, a people's `paints`, `names.tags` and a
-hull's `varies` are new in it, so a plug-in using them needs 0.6.1 or later (moving orbits (an orbit's
+type: see *Checked as you type* in the guide. The guide is for 0.6.2: `graffiti` and
+`wash_graffiti` in any effects are new in it, so a plug-in using them needs 0.6.2 or later (a hull's
+paint scheme and marks (`look.livery`, `look.marks`), a faction's `livery`, a people's `paints`,
+`names.tags` and a hull's `varies` need 0.6.1; moving orbits (an orbit's
 `period`) and comets' tails, split worlds and domed habitats, a galaxy's `arms`, an outfit's
 `radar`, a faction's `forbids`, `emblem`, `wars`, `quarrels`, `claims` and `backdrop`, a cloak's
 `color`, meet jobs, a hail's `warns`, start screens, lessons, shop pictures and the scenario's

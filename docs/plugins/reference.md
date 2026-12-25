@@ -1272,6 +1272,15 @@ What's on a hull besides its builders' work. Everything here is laid out by `see
 | `number` | text | optional | A number stencilled on its back ("HL 407"): capitals, digits, spaces and dashes. |
 | `number_color` | [3 numbers] | optional | The number's colour, linear RGB. Absent: white or black, whichever shows on the paint. |
 
+### Graffiti
+
+Graffiti sprayed on the player's ship.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `tags` | whole number | optional | How many tags (1 to 8). The first is the biggest, and always a word if there are any. |
+| `words` | list of text | optional | The words to pick from, as `look.marks`'s are. Empty: the game's own (`names.tags`). |
+
 ### Colours
 
 One set of colours a ship is painted in: its main paint and its trim, linear RGB.
@@ -2306,6 +2315,8 @@ What happens when a mission is done (or failed).
 | `jam` | [Jam](#jam) | optional | Jams the player's radar for a while: it's covered over, and shows nothing until it clears. |
 | `ink` | [3 numbers] | optional | Splashes ink across the player's ship's bow, of this colour (linear RGB), as a hull's `look.ink` is: it stays through repaints, and through changing ships. |
 | `wash_ink` | true or false | optional | Washes the ink off the player's ship. |
+| `graffiti` | [Graffiti](#graffiti) | optional | Sprays graffiti on the player's ship: a [Graffiti](#graffiti). It stays on that ship, through jumps and saves, until a spray shop paints over it. |
+| `wash_graffiti` | true or false | optional | Paints over the graffiti sprayed on the player's ship, for nothing. |
 | `emblem` | text | optional | The player's ship bears this faction's `emblem` from now on (a faction id). |
 | `remove_emblem` | true or false | optional | The player's ship's emblem is painted over. |
 | `chart` | list of text | optional | Systems put on the player's star map, named, with their lanes, as if they'd been told the way (system ids). A `hidden` system shows only once it's charted. |
@@ -2413,7 +2424,7 @@ Something that happens as the player lands at a port: a parade, a storm, an insp
 | Field | Type | | What it is |
 |---|---|---|---|
 | `name` | text | **required** | Its heading in the arrival report. |
-| `text` | text | **required** | What the player reads. Blanks: `{here}` (the port), `{pilot}`, `{ship}`. |
+| `text` | text | **required** | What the player reads. Blanks: `{here}` (the port), `{pilot}`, `{ship}`, and `{tag}`, what its `graffiti` says. |
 | `at` | list of text | optional | The ports it happens at (body ids); empty: any port. |
 | `governments` | list of text | optional | Only at ports these factions govern; empty: any. |
 | `when` | condition | optional | Only while this holds (a condition). |

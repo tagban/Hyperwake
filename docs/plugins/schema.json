@@ -352,7 +352,7 @@
           "type": "string"
         },
         "text": {
-          "description": "What the player reads. Blanks: `{here}` (the port), `{pilot}`, `{ship}`.",
+          "description": "What the player reads. Blanks: `{here}` (the port), `{pilot}`, `{ship}`, and `{tag}`, what its `graffiti` says.",
           "type": "string"
         },
         "when": {
@@ -441,7 +441,7 @@
           "type": "string"
         },
         "text": {
-          "description": "What the player reads. Blanks: `{here}` (the port), `{pilot}`, `{ship}`.",
+          "description": "What the player reads. Blanks: `{here}` (the port), `{pilot}`, `{ship}`, and `{tag}`, what its `graffiti` says.",
           "type": "string"
         },
         "when": {
@@ -3617,6 +3617,10 @@
           "description": "The player's ship bears this faction's `emblem` from now on (a faction id).",
           "type": "string"
         },
+        "graffiti": {
+          "$ref": "#/definitions/Graffiti",
+          "description": "Sprays graffiti on the player's ship: a [Graffiti](#graffiti). It stays on that ship, through jumps and saves, until a spray shop paints over it."
+        },
         "hail": {
           "description": "A hail to send the player (a `hail` id): it comes in once they're next flying.",
           "type": "string"
@@ -3746,6 +3750,11 @@
           },
           "type": "array"
         },
+        "wash_graffiti": {
+          "default": false,
+          "description": "Paints over the graffiti sprayed on the player's ship, for nothing.",
+          "type": "boolean"
+        },
         "wash_ink": {
           "default": false,
           "description": "Washes the ink off the player's ship.",
@@ -3871,6 +3880,10 @@
         "emblem": {
           "description": "The player's ship bears this faction's `emblem` from now on (a faction id).",
           "type": "string"
+        },
+        "graffiti": {
+          "$ref": "#/definitions/GraffitiPatch",
+          "description": "Sprays graffiti on the player's ship: a [Graffiti](#graffiti). It stays on that ship, through jumps and saves, until a spray shop paints over it."
         },
         "hail": {
           "description": "A hail to send the player (a `hail` id): it comes in once they're next flying.",
@@ -4000,6 +4013,11 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "wash_graffiti": {
+          "default": false,
+          "description": "Paints over the graffiti sprayed on the player's ship, for nothing.",
+          "type": "boolean"
         },
         "wash_ink": {
           "default": false,
@@ -6273,6 +6291,65 @@
           "description": "How worn it is, from 0 (as good as new) to 1 (worn right out).",
           "format": "float",
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "Graffiti": {
+      "additionalProperties": false,
+      "description": "Graffiti sprayed on the player's ship.",
+      "properties": {
+        "tags": {
+          "default": 2,
+          "description": "How many tags (1 to 8). The first is the biggest, and always a word if there are any.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "words": {
+          "default": [],
+          "description": "The words to pick from, as `look.marks`'s are. Empty: the game's own (`names.tags`).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GraffitiPatch": {
+      "additionalProperties": false,
+      "description": "Graffiti sprayed on the player's ship.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "words": {
+              "default": [],
+              "description": "The words to pick from, as `look.marks`'s are. Empty: the game's own (`names.tags`).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "tags": {
+          "default": 2,
+          "description": "How many tags (1 to 8). The first is the biggest, and always a word if there are any.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "words": {
+          "default": [],
+          "description": "The words to pick from, as `look.marks`'s are. Empty: the game's own (`names.tags`).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"

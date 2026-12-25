@@ -1657,6 +1657,22 @@ release_text = "Your dockmaster finds you in the bar, in a paper crown."
 
 At most one happens a landing. Text can use `{here}`, `{pilot}` and `{ship}`.
 
+**Graffiti.** Any effects can spray the player's ship (`graffiti`), and it stays on, through jumps
+and saves, until a spray shop paints over it, in new colours or the ones it has. `tags` is how many
+(1 to 8), `words` what they say (capitals, digits and `! ? . - ' /`, up to 14 letters); leave
+`words` out for the game's own. In an arrival event's text, `{tag}` is what the first one says.
+`wash_graffiti = true` paints over it for nothing. The base game does this now and then at its
+busier ports:
+
+```toml
+[arrival.tagged]
+name = "Tagged"
+at = ["sela", "slipway"]
+chance = 0.0033                    # about one landing in 300
+text = "Somebody's been at the {ship} with a spray can: {tag}, it says, right across her back."
+effects = { graffiti = { tags = 2, words = ["TOO SLOW", "PIP WAS HERE"] } }
+```
+
 **Starts** in a scenario (`starts.<species>`) can offer a captain's name (`pilot`) and tell their
 story so far (`backstory`, paragraphs separated by a blank line, with `{pilot}` and `{ship}`),
 shown as the player names their captain and ship.

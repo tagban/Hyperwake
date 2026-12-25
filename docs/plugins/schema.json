@@ -2041,6 +2041,35 @@
         }
       ]
     },
+    "Colours": {
+      "additionalProperties": false,
+      "description": "One set of colours a ship is painted in: its main paint and its trim, linear RGB.",
+      "properties": {
+        "paint": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "trim": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "paint",
+        "trim"
+      ],
+      "type": "object"
+    },
     "Commodity": {
       "additionalProperties": false,
       "properties": {
@@ -4602,6 +4631,10 @@
           "$ref": "#/definitions/Law",
           "description": "When this government turns on the player for their criminal record (`record.<faction>`): its warships hunting them, its ports turning them away. Absent, or for what it leaves out: the scenario's `rules.law`. Outlaw factions and companies keep no record."
         },
+        "livery": {
+          "$ref": "#/definitions/Uniform",
+          "description": "The colours its freighters, liners and hired hulls wear (see `Uniform`), so a government's ships are known at a glance. Absent: made from its own warships' paint, else from its `color`; for an `outlaw` faction, none (its ships are as they were taken)."
+        },
         "name": {
           "type": "string"
         },
@@ -4781,6 +4814,10 @@
         "law": {
           "$ref": "#/definitions/LawPatch",
           "description": "When this government turns on the player for their criminal record (`record.<faction>`): its warships hunting them, its ports turning them away. Absent, or for what it leaves out: the scenario's `rules.law`. Outlaw factions and companies keep no record."
+        },
+        "livery": {
+          "$ref": "#/definitions/UniformPatch",
+          "description": "The colours its freighters, liners and hired hulls wear (see `Uniform`), so a government's ships are known at a glance. Absent: made from its own warships' paint, else from its `color`; for an `outlaw` faction, none (its ships are as they were taken)."
         },
         "name": {
           "type": "string"
@@ -8597,6 +8634,164 @@
       ],
       "type": "string"
     },
+    "Livery": {
+      "additionalProperties": false,
+      "description": "A paint scheme (`look.livery`): a pattern in a second colour over a hull's main paint.",
+      "properties": {
+        "color": {
+          "description": "Its colour, linear RGB. Absent, the hull's trim colour or a dark shade of its paint, whichever stands out.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "pattern": {
+          "$ref": "#/definitions/LiveryPattern",
+          "description": "The pattern."
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "type": "object"
+    },
+    "LiveryPatch": {
+      "additionalProperties": false,
+      "description": "A paint scheme (`look.livery`): a pattern in a second colour over a hull's main paint.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "color": {
+              "description": "Its colour, linear RGB. Absent, the hull's trim colour or a dark shade of its paint, whichever stands out.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "color": {
+          "description": "Its colour, linear RGB. Absent, the hull's trim colour or a dark shade of its paint, whichever stands out.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "pattern": {
+          "$ref": "#/definitions/LiveryPattern",
+          "description": "The pattern."
+        }
+      },
+      "type": "object"
+    },
+    "LiveryPattern": {
+      "description": "The patterns a [Livery](#livery) comes in.",
+      "oneOf": [
+        {
+          "description": "Plain paint.",
+          "enum": [
+            "none"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A painted nose and a broad band round the tail.",
+          "enum": [
+            "blocks"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Two broad arrowheads across the hull and its wings, pointing forward.",
+          "enum": [
+            "chevrons"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A pair of racing stripes down the back, and a bar across each wing.",
+          "enum": [
+            "stripes"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Everything aft of a slanting line, and the tip of the nose.",
+          "enum": [
+            "split"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Two bars round each wing, and one round the tail.",
+          "enum": [
+            "bars"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A tiger's stripes, tapering down the flanks.",
+          "enum": [
+            "tiger"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Spots.",
+          "enum": [
+            "spots"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Dapples, as light through water.",
+          "enum": [
+            "dapple"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Thin rings round the hull.",
+          "enum": [
+            "rings"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A patch over the back.",
+          "enum": [
+            "saddle"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Slanting warning stripes round the tail.",
+          "enum": [
+            "hazard"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "Splinters: straight-edged patches of camouflage.",
+          "enum": [
+            "splinter"
+          ],
+          "type": "string"
+        }
+      ]
+    },
     "LogoPlace": {
       "description": "Where the logo goes on a start screen.",
       "oneOf": [
@@ -8762,6 +8957,229 @@
           "description": "How far it's enlarged: 1 just covers the map; 2 shows half of it across.",
           "format": "float",
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "Marks": {
+      "additionalProperties": false,
+      "description": "What's on a hull besides its builders' work. Everything here is laid out by `seed`, wherever the hull has room for it.",
+      "properties": {
+        "boxes": {
+          "default": [],
+          "description": "Colours for its cargo pods and containers, each taking the next in turn, linear RGB (up to 4). Empty: its builders' own.",
+          "items": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "gear": {
+          "default": 0,
+          "description": "Gear lashed down on its back (crates, drums, rolled sheeting, aerials, a spare dish): how many pieces (0 to 10).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "number": {
+          "description": "A number stencilled on its back (\"HL 407\"): capitals, digits, spaces and dashes.",
+          "type": "string"
+        },
+        "number_color": {
+          "description": "The number's colour, linear RGB. Absent: white or black, whichever shows on the paint.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "panels": {
+          "default": 0,
+          "description": "Replacement plates in odd colours, let into the top of the hull: how many (0 to 12).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "seed": {
+          "default": 0,
+          "description": "The dice for where everything goes and how it's drawn.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "sprays": {
+          "default": [],
+          "description": "The colours they're sprayed in, linear RGB. Empty: bright spray paints.",
+          "items": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "default": 0,
+          "description": "Graffiti sprayed over it: how many tags (0 to 8).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "words": {
+          "default": [],
+          "description": "Words to spray, picked by the dice: capitals, digits and `! ? . - ' /`, short enough to read (up to about ten letters). Without any, only pictures are sprayed: crowns, stars, arrows, fish.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "MarksPatch": {
+      "additionalProperties": false,
+      "description": "What's on a hull besides its builders' work. Everything here is laid out by `seed`, wherever the hull has room for it.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "boxes": {
+              "default": [],
+              "description": "Colours for its cargo pods and containers, each taking the next in turn, linear RGB (up to 4). Empty: its builders' own.",
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "number_color": {
+              "description": "The number's colour, linear RGB. Absent: white or black, whichever shows on the paint.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "sprays": {
+              "default": [],
+              "description": "The colours they're sprayed in, linear RGB. Empty: bright spray paints.",
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "words": {
+              "default": [],
+              "description": "Words to spray, picked by the dice: capitals, digits and `! ? . - ' /`, short enough to read (up to about ten letters). Without any, only pictures are sprayed: crowns, stars, arrows, fish.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "boxes": {
+          "default": [],
+          "description": "Colours for its cargo pods and containers, each taking the next in turn, linear RGB (up to 4). Empty: its builders' own.",
+          "items": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "gear": {
+          "default": 0,
+          "description": "Gear lashed down on its back (crates, drums, rolled sheeting, aerials, a spare dish): how many pieces (0 to 10).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "number": {
+          "description": "A number stencilled on its back (\"HL 407\"): capitals, digits, spaces and dashes.",
+          "type": "string"
+        },
+        "number_color": {
+          "description": "The number's colour, linear RGB. Absent: white or black, whichever shows on the paint.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "panels": {
+          "default": 0,
+          "description": "Replacement plates in odd colours, let into the top of the hull: how many (0 to 12).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "seed": {
+          "default": 0,
+          "description": "The dice for where everything goes and how it's drawn.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "sprays": {
+          "default": [],
+          "description": "The colours they're sprayed in, linear RGB. Empty: bright spray paints.",
+          "items": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "default": 0,
+          "description": "Graffiti sprayed over it: how many tags (0 to 8).",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": "integer"
+        },
+        "words": {
+          "default": [],
+          "description": "Words to spray, picked by the dice: capitals, digits and `! ? . - ' /`, short enough to read (up to about ten letters). Without any, only pictures are sprayed: crowns, stars, arrows, fish.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -14023,6 +14441,10 @@
           "description": "Never sold at a shipyard (a hull only the game's own ships fly).",
           "type": "boolean"
         },
+        "varies": {
+          "description": "Whether ships of this hull differ from one another as traffic. Flown by a government, they wear its `livery`, clean and numbered; flown by anyone else, each has paint of its own (its people's `paints`), odd plates, stowed gear and wear, and a big freighter (80 tons of cargo or more) graffiti, its words from `names.tags`. A ship keeps its look wherever it goes, and if the player takes it. Absent: they do, unless the hull is a warship (`built_for`), patched together (`look.patchwork`), or drawn from a model file or from `pieces` alone.",
+          "type": "boolean"
+        },
         "wake": {
           "$ref": "#/definitions/Wake",
           "description": "A ribbon it leaves behind it wherever it flies, so many ship lengths long."
@@ -14093,6 +14515,14 @@
           "description": "Length, nose to tail.",
           "format": "float",
           "type": "number"
+        },
+        "livery": {
+          "$ref": "#/definitions/Livery",
+          "description": "The paint scheme over the hull's main paint: a [Livery](#livery). Absent, the hull's people paint it their own way, picked by its `seed`."
+        },
+        "marks": {
+          "$ref": "#/definitions/Marks",
+          "description": "What a working life has left on it, or its owners have painted on: odd replacement plates, gear stowed on its back, containers in all colours, graffiti, a hull number. See [Marks](#marks). Traffic is given its own as it comes in (`ship.varies`), over whatever is set here."
         },
         "model": {
           "$ref": "#/definitions/ModelFile",
@@ -14251,6 +14681,14 @@
           "description": "Length, nose to tail.",
           "format": "float",
           "type": "number"
+        },
+        "livery": {
+          "$ref": "#/definitions/LiveryPatch",
+          "description": "The paint scheme over the hull's main paint: a [Livery](#livery). Absent, the hull's people paint it their own way, picked by its `seed`."
+        },
+        "marks": {
+          "$ref": "#/definitions/MarksPatch",
+          "description": "What a working life has left on it, or its owners have painted on: odd replacement plates, gear stowed on its back, containers in all colours, graffiti, a hull number. See [Marks](#marks). Traffic is given its own as it comes in (`ship.varies`), over whatever is set here."
         },
         "model": {
           "$ref": "#/definitions/ModelFilePatch",
@@ -14604,6 +15042,10 @@
         "unsold": {
           "default": false,
           "description": "Never sold at a shipyard (a hull only the game's own ships fly).",
+          "type": "boolean"
+        },
+        "varies": {
+          "description": "Whether ships of this hull differ from one another as traffic. Flown by a government, they wear its `livery`, clean and numbered; flown by anyone else, each has paint of its own (its people's `paints`), odd plates, stowed gear and wear, and a big freighter (80 tons of cargo or more) graffiti, its words from `names.tags`. A ship keeps its look wherever it goes, and if the player takes it. Absent: they do, unless the hull is a warship (`built_for`), patched together (`look.patchwork`), or drawn from a model file or from `pieces` alone.",
           "type": "boolean"
         },
         "wake": {
@@ -15192,6 +15634,13 @@
           "format": "int32",
           "type": "integer"
         },
+        "paints": {
+          "description": "The colours this people's independent captains paint their ships in, one set picked for each ship (its hull's own as often as not). Absent: always the hull's own, a shade lighter or darker.",
+          "items": {
+            "$ref": "#/definitions/Colours"
+          },
+          "type": "array"
+        },
         "plural": {
           "description": "Several of them (\"Humans\", \"the Ossuin\").",
           "type": "string"
@@ -15238,6 +15687,13 @@
               "maxItems": 3,
               "minItems": 3,
               "type": "array"
+            },
+            "paints": {
+              "description": "The colours this people's independent captains paint their ships in, one set picked for each ship (its hull's own as often as not). Absent: always the hull's own, a shade lighter or darker.",
+              "items": {
+                "$ref": "#/definitions/Colours"
+              },
+              "type": "array"
             }
           },
           "type": "object"
@@ -15279,6 +15735,13 @@
           "description": "Where they come in the list when the player picks (lowest first; then by id).",
           "format": "int32",
           "type": "integer"
+        },
+        "paints": {
+          "description": "The colours this people's independent captains paint their ships in, one set picked for each ship (its hull's own as often as not). Absent: always the hull's own, a shade lighter or darker.",
+          "items": {
+            "$ref": "#/definitions/Colours"
+          },
+          "type": "array"
         },
         "plural": {
           "description": "Several of them (\"Humans\", \"the Ossuin\").",
@@ -17801,6 +18264,137 @@
           "type": "string"
         }
       ]
+    },
+    "Uniform": {
+      "additionalProperties": false,
+      "description": "The colours a government's ships wear (`faction.livery`): every hull it flies that isn't one of its own warships is painted in them, clean and all alike, with only a number of its own.",
+      "properties": {
+        "code": {
+          "description": "The letters its hull numbers begin with (\"HL\"). Absent: made from its name. Empty: no numbers.",
+          "type": "string"
+        },
+        "color": {
+          "description": "The pattern's colour, linear RGB. Absent: the trim's, or a dark shade of the paint, whichever stands out.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "paint": {
+          "description": "Main paint, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "pattern": {
+          "$ref": "#/definitions/LiveryPattern",
+          "description": "The pattern over the paint. Absent: `blocks`."
+        },
+        "trim": {
+          "description": "Trim, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "paint",
+        "trim"
+      ],
+      "type": "object"
+    },
+    "UniformPatch": {
+      "additionalProperties": false,
+      "description": "The colours a government's ships wear (`faction.livery`): every hull it flies that isn't one of its own warships is painted in them, clean and all alike, with only a number of its own.",
+      "properties": {
+        "append": {
+          "additionalProperties": false,
+          "description": "Lists to add to, rather than replace: each entry here is added to the end of the field's list.",
+          "properties": {
+            "color": {
+              "description": "The pattern's colour, linear RGB. Absent: the trim's, or a dark shade of the paint, whichever stands out.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "paint": {
+              "description": "Main paint, linear RGB.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "trim": {
+              "description": "Trim, linear RGB.",
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "code": {
+          "description": "The letters its hull numbers begin with (\"HL\"). Absent: made from its name. Empty: no numbers.",
+          "type": "string"
+        },
+        "color": {
+          "description": "The pattern's colour, linear RGB. Absent: the trim's, or a dark shade of the paint, whichever stands out.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "paint": {
+          "description": "Main paint, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "pattern": {
+          "$ref": "#/definitions/LiveryPattern",
+          "description": "The pattern over the paint. Absent: `blocks`."
+        },
+        "trim": {
+          "description": "Trim, linear RGB.",
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "type": "object"
     },
     "Upset": {
       "description": "What an upset ship does.",

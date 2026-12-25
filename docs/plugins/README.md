@@ -792,7 +792,7 @@ refused = "My Rock's shield is up: nothing lands through it."
 ```
 
 **A port the player can dominate** has a `dominion`. With the port targeted, the player demands
-tribute (Y); it refuses and its defenders lift off, wave after wave; when every wave is beaten,
+tribute (T); it refuses and its defenders lift off, wave after wave; when every wave is beaten,
 the next demand is met and the port pays its `tribute` every day after, collected as the player
 lands (up to thirty days' worth). A dominated port always lets the player land, and its port tab
 offers to set it free again. Leave `dominion` out and the port can't be made to pay.
@@ -1059,6 +1059,57 @@ peoples = ["human", "kethra"]  # its yard sells both peoples' ships
 The player trades their ship in: their cargo, passengers and name come across, the outfits they
 added stay with the old ship and the yard buys them. A ship costs its `price`, unless the
 scenario's `rules` set a flat `ship_price` (the base game's demo sets 10,000, to try them all).
+
+**Paint schemes.** Over a hull's `paint` goes a pattern in a second colour: a
+[Livery](reference.md#livery). Leave it out and the hull's people paint it one of their own ways,
+picked by its `seed`:
+
+```toml
+[ship.courier.look]
+style = "human"
+length = 30.0
+livery = { pattern = "chevrons", color = [0.75, 0.20, 0.05] }   # or pattern = "none"
+```
+
+Small ships want a bold one: it's what the player tells them apart by.
+
+**No two alike.** The ships of a class differ as traffic, by whoever flies them, and a ship keeps
+its look for good, through jumps, captures and saves:
+
+- **Flying for a government** that has a `livery`, they all wear it: its two colours, one pattern,
+  clean, unworn, with a hull number (its `code`, or letters from its name, and three figures).
+- **Flying free**, each has colours of its own from its people's `paints`, a pattern, some other
+  hull shape of its class, wear, odd plates, stowed gear, and boxes in place of its cargo pods. A
+  freighter with 80 tons of cargo or more is usually sprayed with graffiti.
+- **Raiders'** are the most worn.
+
+```toml
+[faction.lantern_union]
+livery = { paint = [0.82, 0.80, 0.76], trim = [0.95, 0.52, 0.10], pattern = "blocks", code = "LU" }
+
+[species.kethra]
+paints = [{ paint = [0.34, 0.08, 0.05], trim = [0.78, 0.72, 0.60] }]   # as many as you like
+
+[ship.courier]
+varies = false                 # every one as its yard builds it
+
+# More for the sprayers: up to 14 capitals, digits, spaces and ! ? . - ' /
+[patch.names.tags]
+append = { whole = ["LANTERN LADS"] }
+```
+
+Warships (`built_for`), patched ships and ships from a 3D program or built from `pieces` alone
+don't vary unless they say `varies = true`; neither do the shipyard's: a new ship is as its yard
+builds it. To put marks on a hull yourself, for every ship of it, use `look.marks`:
+
+```toml
+[ship.courier.look.marks]
+number = "C 14"
+panels = 3                     # plates in other paint
+gear = 2                       # drums, crates and dishes tied on
+tags = 1                       # sprayed, one of `words` or a picture
+words = ["FAST ENOUGH"]
+```
 
 **Patched ships.** A hull with `look.patchwork` (a list of species ids) is thrown together from
 other peoples' ships, as the Shroud's are: the generator bolts a piece of a ship of each people
@@ -1333,7 +1384,7 @@ colour, and `freezes = false`.
 **Guns, turrets and secondary weapons.** Space fires every gun and beam on the ship. A gun fires
 straight along the nose, always. A weapon with `turret = true` turns to lead the target, and holds
 its fire when nothing's targeted or the target is out of its reach. Missiles and fighter bays are
-secondary weapons: F fires the one selected, and Z picks the next (Shift+Z the one before). Any
+secondary weapons: Control fires the one selected, and W picks the next (Shift+W the one before). Any
 weapon can be made a secondary, or a missile launcher made a primary, with `secondary`:
 
 ```toml

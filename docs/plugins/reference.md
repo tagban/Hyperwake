@@ -1197,6 +1197,7 @@ A record: `[ship.<id>]`.
 | `unsold` | true or false | optional | Never sold at a shipyard (a hull only the game's own ships fly). |
 | `sold_at` | list of text | optional | Sold only at these ports (body ids, each with a shipyard), whoever lives there and whatever their tech: a farm's tractor at the farm towns. Empty: the usual rule. Never sold all the same if it's `unsold`. |
 | `built_for` | text | optional | A government's own warship (a faction id): its patrols and fleets fly it, and no shipyard sells it. Give it to every fighter, frigate and cruiser a government builds for itself. A mercenary company's hull (`faction.company`) is the same, but a company has no yards: its hulls are sold at the yards of the governments its `sold_by` names (every yard, without), to captains of the company's standing and rank. |
+| `varies` | true or false | optional | Whether ships of this hull differ from one another as traffic. Flown by a government, they wear its `livery`, clean and numbered; flown by anyone else, each has paint of its own (its people's `paints`), odd plates, stowed gear and wear, and a big freighter (80 tons of cargo or more) graffiti, its words from `names.tags`. A ship keeps its look wherever it goes, and if the player takes it. Absent: they do, unless the hull is a warship (`built_for`), patched together (`look.patchwork`), or drawn from a model file or from `pieces` alone. |
 | `independent` | true or false | optional | Built by independent yards and sold at every shipyard, whoever lives there: a small, quick fighter, a cheap hauler. Without it (and without `sold_by`), a hull is sold only in systems where its people (its `look.style`) live, as the `peoples` of the ports in the shipyard's system say. |
 | `tech` | whole number | optional | Sold only at shipyards whose port has at least this tech (a body's `tech`): better ships need better yards. |
 | `min_standing` | number | optional | Sold only to captains with at least this standing with the yard's government (or with the faction it's `built_for`). The yard lists it all the same, with the standing it wants, so a captain can see what's ahead. A government's own warship (`built_for`) with this is sold at that government's own yards (and nowhere else) to captains it trusts that far; without it, a warship is never sold. |
@@ -1223,6 +1224,74 @@ How the ship generator builds this hull.
 | `generated` | true or false | default true | Whether the generator builds the hull under its `pieces` (true, the default). False: only its pieces are drawn, so the ship is all your own; `seed`, `parts` and `patchwork` do nothing then, and outfits are drawn only at its `hardpoints`. |
 | `hardpoints` | list of [Hardpoint](#hardpoint) | optional | Where outfits attach, placed by hand, each taking one outfit (a mirrored pair, one between them), in turn: first outfits with a `look` of their own, each at the first free one of the kind it attaches; then what the hull's people draws: a gun or a beam at a `fixed` one, a turret at a `turret` one, a launcher at a `pylon` one. An outfit that finds none is drawn where the hull's people puts it, or, on a hull of `pieces` alone, not at all. Fixed guns fire from the `fixed` and `flush` ones in turn, turrets from the `turret` ones, missiles from the `pylon` ones. A hull drawn from a model file takes its empties named `fixed.…`, `turret.…`, `pylon.…` or `flush.…` as its hardpoints (two of a kind mirrored across its middle make a pair) unless it lists some here. |
 | `ink` | [Ink](#ink) | optional | A splotch of ink across the top of its bow, running back in drips: a mark of who it flies for. |
+| `livery` | [Livery](#livery) | optional | The paint scheme over the hull's main paint: a [Livery](#livery). Absent, the hull's people paint it their own way, picked by its `seed`. |
+| `marks` | [Marks](#marks) | optional | What a working life has left on it, or its owners have painted on: odd replacement plates, gear stowed on its back, containers in all colours, graffiti, a hull number. See [Marks](#marks). Traffic is given its own as it comes in (`ship.varies`), over whatever is set here. |
+
+### Livery
+
+A paint scheme (`look.livery`): a pattern in a second colour over a hull's main paint.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `pattern` | [LiveryPattern](#liverypattern) | **required** | The pattern. |
+| `color` | [3 numbers] | optional | Its colour, linear RGB. Absent, the hull's trim colour or a dark shade of its paint, whichever stands out. |
+
+### LiveryPattern
+
+The patterns a [Livery](#livery) comes in.
+
+One of:
+
+- `none`: Plain paint.
+- `blocks`: A painted nose and a broad band round the tail.
+- `chevrons`: Two broad arrowheads across the hull and its wings, pointing forward.
+- `stripes`: A pair of racing stripes down the back, and a bar across each wing.
+- `split`: Everything aft of a slanting line, and the tip of the nose.
+- `bars`: Two bars round each wing, and one round the tail.
+- `tiger`: A tiger's stripes, tapering down the flanks.
+- `spots`: Spots.
+- `dapple`: Dapples, as light through water.
+- `rings`: Thin rings round the hull.
+- `saddle`: A patch over the back.
+- `hazard`: Slanting warning stripes round the tail.
+- `splinter`: Splinters: straight-edged patches of camouflage.
+
+### Marks
+
+What's on a hull besides its builders' work. Everything here is laid out by `seed`, wherever the hull has room for it.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `seed` | whole number | optional | The dice for where everything goes and how it's drawn. |
+| `panels` | whole number | optional | Replacement plates in odd colours, let into the top of the hull: how many (0 to 12). |
+| `gear` | whole number | optional | Gear lashed down on its back (crates, drums, rolled sheeting, aerials, a spare dish): how many pieces (0 to 10). |
+| `boxes` | list of [3 numbers] | optional | Colours for its cargo pods and containers, each taking the next in turn, linear RGB (up to 4). Empty: its builders' own. |
+| `tags` | whole number | optional | Graffiti sprayed over it: how many tags (0 to 8). |
+| `words` | list of text | optional | Words to spray, picked by the dice: capitals, digits and `! ? . - ' /`, short enough to read (up to about ten letters). Without any, only pictures are sprayed: crowns, stars, arrows, fish. |
+| `sprays` | list of [3 numbers] | optional | The colours they're sprayed in, linear RGB. Empty: bright spray paints. |
+| `number` | text | optional | A number stencilled on its back ("HL 407"): capitals, digits, spaces and dashes. |
+| `number_color` | [3 numbers] | optional | The number's colour, linear RGB. Absent: white or black, whichever shows on the paint. |
+
+### Colours
+
+One set of colours a ship is painted in: its main paint and its trim, linear RGB.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `paint` | [3 numbers] | **required** |  |
+| `trim` | [3 numbers] | **required** |  |
+
+### Uniform
+
+The colours a government's ships wear (`faction.livery`): every hull it flies that isn't one of its own warships is painted in them, clean and all alike, with only a number of its own.
+
+| Field | Type | | What it is |
+|---|---|---|---|
+| `paint` | [3 numbers] | **required** | Main paint, linear RGB. |
+| `trim` | [3 numbers] | **required** | Trim, linear RGB. |
+| `pattern` | [LiveryPattern](#liverypattern) | default LiveryPattern::Blocks | The pattern over the paint. Absent: `blocks`. |
+| `color` | [3 numbers] | optional | The pattern's colour, linear RGB. Absent: the trim's, or a dark shade of the paint, whichever stands out. |
+| `code` | text | optional | The letters its hull numbers begin with ("HL"). Absent: made from its name. Empty: no numbers. |
 
 ### Ink
 
@@ -1371,6 +1440,7 @@ A record: `[faction.<id>]`.
 | `crews` | [Crews](#crews) | optional | Ships the player has taken by boarding can be sent off as crews of their own, raiding in the player's name for this faction, and paying them a cut. |
 | `wary` | [Wary](#wary) | optional | Wary of strangers (see `Wary`): at every port it runs, and for its warships in every system it runs. |
 | `backdrop` | [Backdrop](#backdrop) | optional | What stands behind the pictures of its own outfits and ships in the outfitter and the shipyard (see `Backdrop`): its colours and pattern. Absent: a plain wash of its `color`. |
+| `livery` | [Uniform](#uniform) | optional | The colours its freighters, liners and hired hulls wear (see `Uniform`), so a government's ships are known at a glance. Absent: made from its own warships' paint, else from its `color`; for an `outlaw` faction, none (its ships are as they were taken). |
 | `description` | text | optional | What players read about it. |
 
 ### Backdrop
@@ -2399,6 +2469,7 @@ A record: `[species.<id>]`.
 | `standing` | table: name → number | optional | How a captain of this people starts with each government: added to the faction's own starting standing. |
 | `order` | whole number | optional | Where they come in the list when the player picks (lowest first; then by id). |
 | `drawn_as` | text | optional | Which of the game's own ways of drawing a people this one is drawn in: its captains' faces, and the ships and stations it builds (a hull whose `look.style` names this species, a station it built). One of "human", "ossuin", "kethra", "vey", "orrun", "aumari", "aura". Absent: the species' own id, if it's one of those; else human. For a total conversion's own peoples, which the game has never seen. |
+| `paints` | list of [Colours](#colours) | optional | The colours this people's independent captains paint their ships in, one set picked for each ship (its hull's own as often as not). Absent: always the hull's own, a shade lighter or darker. |
 
 ### Splash
 

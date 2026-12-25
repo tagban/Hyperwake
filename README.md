@@ -28,7 +28,7 @@ keys.
 
 - **Seven peoples to play**, each with its own home port, ships and friends. Name your captain
   and your ship, and read how they came by it: every start is a second-hand ship with a past,
-  and its old captain has your first job.
+  and its old captain has your first job. Pick your captain's face, feature by feature.
 - **Your pilot is saved** at every port, and the main menu keeps them all, with backups from
   their last five ports to go back to.
 - **The spaceport**: trade, outfit and repaint your ship, buy a new one, repair an old one, take
@@ -49,6 +49,9 @@ keys.
   on a job of her own for a share of the pay.
 - **Make ports pay you tribute**: beat their defenders, wave after wave, and they pay you every
   day you're away. Demand it too soon and they arrest you instead.
+- **No two ships alike**: independents paint and patch their own, and their bulk freighters
+  collect graffiti, while a government's fly in its colours with hull numbers. Every captain
+  you talk to has a face, each people's its own.
 - **Fights that carry on into hyperspace**: raiders follow a pilot with a name into the jump,
   and you can follow a fleeing ship down its own.
 - **Careers**: rise through a government's ranks, swear an oath to one side for good, or fly for
@@ -94,6 +97,14 @@ keys.
 - **The builder** (F2): lay out galaxies, design systems by eye, make worlds, or start clean
   and generate a galaxy from a seed; design ships piece by piece or in Blender, make outfits
   and place their hardpoints, and save it all as a plug-in.
+
+![Independent bulk freighters, sprayed with graffiti](docs/shots/126-graffiti-freighters.jpg)
+
+![Captains of the nine peoples](docs/shots/128-captains.jpg)
+
+![Picking a captain's face](docs/shots/129-pick-your-face.jpg)
+
+![Governments' freighters in their colours, with hull numbers](docs/shots/127-fleet-colours.jpg)
 
 ![Earth, broken in two and burning from the core](docs/shots/116-earth-broken.jpg)
 
@@ -180,12 +191,13 @@ game, change it, or replace it altogether, and they always beat the built-in con
 
 Press F2 in the game to build systems and worlds and save them as a plug-in. Editors that read a
 schema for TOML (VS Code's Even Better TOML, Zed, Neovim, Helix) check plug-in files as you
-type: see *Checked as you type* in the guide. The guide is for 0.6.0: moving orbits (an orbit's
+type: see *Checked as you type* in the guide. The guide is for 0.6.1: a hull's paint scheme and
+marks (`look.livery`, `look.marks`), a faction's `livery`, a people's `paints`, `names.tags` and a
+hull's `varies` are new in it, so a plug-in using them needs 0.6.1 or later (moving orbits (an orbit's
 `period`) and comets' tails, split worlds and domed habitats, a galaxy's `arms`, an outfit's
 `radar`, a faction's `forbids`, `emblem`, `wars`, `quarrels`, `claims` and `backdrop`, a cloak's
 `color`, meet jobs, a hail's `warns`, start screens, lessons, shop pictures and the scenario's
-`rules.gunnery.pass_speed` are new in it, so a plug-in using them needs 0.6.0 or later
-(fissures (and sealing them: a weapon's `seals`), a galaxy's `sectors`, `picture` and `place`, a
+`rules.gunnery.pass_speed` need 0.6.0; fissures (and sealing them: a weapon's `seals`), a galaxy's `sectors`, `picture` and `place`, a
 sky's `picture`, an outfit's `cloak`, guard and task jobs, outfits in a mission's effects, a
 shield's `when` and `refused`, a switch's `reveals`, a resident's `says` and `everyday`, and the
 bare `done` condition need 0.5.6; the scenario's `rules.gunnery.reach` needs 0.5.5; a hull's
